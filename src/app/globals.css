@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f6f3ec;
+  --color-paper: #fffdf8;
+  --color-ink: #14161c;
+  --color-muted: #6e7178;
+  --color-line: #e2dccf;
+  --color-accent: #5b5bd6;
+  --color-accent-soft: #ecebfb;
+  --color-amber: #d99a1e;
+  --color-good: #2e9e6b;
+  --color-bad: #cf5138;
+
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter,
+    system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --color-cream: #0e1014;
+  --color-paper: #16191f;
+  --color-ink: #edeae2;
+  --color-muted: #9ba0a9;
+  --color-line: #2a2e37;
+  --color-accent: #9090f2;
+  --color-accent-soft: #212439;
+  --color-amber: #f2b544;
+  --color-good: #45b884;
+  --color-bad: #e37460;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.canvas-grid {
+  background-image: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-line) 62%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-line) 62%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 44px 44px;
+  background-position: center center;
+}
+
+.canvas-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(115% 85% at 50% 38%, transparent 42%, var(--color-paper) 100%);
+  opacity: 0.55;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.step-in {
+  animation: step-in 0.22s ease-out both;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
