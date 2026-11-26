@@ -68,7 +68,7 @@ export const trackSpecs: TrackSpec[] = [
     short: "One neuron to a working network",
     blurb:
       "Build the pieces by hand: a neuron, a layer, backprop, an optimiser, then a tiny network that trains.",
-    status: "planned",
+    status: "live",
     modules: [
       {
         id: "build",
@@ -101,7 +101,7 @@ export const trackSpecs: TrackSpec[] = [
     short: "Attention, blocks, and GPT",
     blurb:
       "Why attention replaced recurrence, what a transformer block contains, and how a GPT is assembled.",
-    status: "planned",
+    status: "live",
     modules: [
       {
         id: "attention",
@@ -137,7 +137,7 @@ export const trackSpecs: TrackSpec[] = [
     short: "Pretraining to preference tuning",
     blurb:
       "Next-token prediction at scale, SFT, RLHF, DPO, reasoning training, evals and distillation.",
-    status: "planned",
+    status: "live",
     modules: [
       {
         id: "pretrain",
@@ -236,7 +236,7 @@ export const trackSpecs: TrackSpec[] = [
     short: "The loop, tools, and failure modes",
     blurb:
       "What actually makes an agent, how harnesses manage context and permissions, and why most agents fail.",
-    status: "planned",
+    status: "live",
     modules: [
       {
         id: "loop",
@@ -301,7 +301,7 @@ export const trackSpecs: TrackSpec[] = [
     short: "Diffusion, control, and LoRA",
     blurb:
       "Latent spaces, the denoising loop, guidance, inpainting, ControlNet and adapters for image models.",
-    status: "planned",
+    status: "live",
     modules: [
       {
         id: "diffusion",
@@ -321,13 +321,60 @@ export const trackSpecs: TrackSpec[] = [
     ],
   },
   {
-    slug: "finetuning",
+    slug: "video-gen",
     number: "11",
+    title: "Video generation",
+    short: "Text and images into motion",
+    blurb:
+      "Frames are not enough. Temporal consistency, latent video, camera control and the cost of generating motion.",
+    status: "live",
+    modules: [
+      {
+        id: "motion",
+        title: "Motion",
+        lessons: [
+          "Images over time",
+          "Latent video",
+          "Temporal consistency",
+          "Text-to-video models",
+        ],
+      },
+      {
+        id: "control",
+        title: "Control",
+        lessons: ["Image-to-video and keyframes", "Camera and motion control"],
+      },
+    ],
+  },
+  {
+    slug: "audio",
+    number: "12",
+    title: "Audio & speech",
+    short: "Hearing and speaking models",
+    blurb:
+      "Audio as a signal, speech-to-text, text-to-speech, voice cloning, music generation and real-time voice agents.",
+    status: "live",
+    modules: [
+      {
+        id: "signal",
+        title: "Signal",
+        lessons: ["Audio is a waveform", "Spectrograms and tokens", "Speech-to-text"],
+      },
+      {
+        id: "generate",
+        title: "Generating speech",
+        lessons: ["Text-to-speech", "Voice cloning", "Music generation", "Real-time voice agents"],
+      },
+    ],
+  },
+  {
+    slug: "finetuning",
+    number: "13",
     title: "Fine-tuning & LoRA",
     short: "Adapters without the myths",
     blurb:
       "When fine-tuning is the right answer, what LoRA changes, how to curate data, and how to prove it worked.",
-    status: "planned",
+    status: "live",
     modules: [
       {
         id: "decide",
@@ -349,7 +396,7 @@ export const trackSpecs: TrackSpec[] = [
   },
   {
     slug: "mlops",
-    number: "12",
+    number: "14",
     title: "MLOps for AI",
     short: "Reproducible, shippable, observable",
     blurb:
@@ -370,7 +417,7 @@ export const trackSpecs: TrackSpec[] = [
   },
   {
     slug: "safety",
-    number: "13",
+    number: "15",
     title: "Safety & red-teaming",
     short: "Break it, then defend it",
     blurb:
@@ -396,7 +443,7 @@ export const trackSpecs: TrackSpec[] = [
   },
   {
     slug: "capstone",
-    number: "14",
+    number: "16",
     title: "Capstone projects",
     short: "Build the whole thing",
     blurb:
@@ -414,6 +461,52 @@ export const trackSpecs: TrackSpec[] = [
           "Generate images with ControlNet",
           "Evaluate everything",
         ],
+      },
+    ],
+  },
+  {
+    slug: "open-models",
+    number: "17",
+    title: "Open models & data",
+    short: "What exists and how to choose",
+    blurb:
+      "Model families, licences, benchmarks, datasets and the trade-offs behind picking one. The landscape, without the hype.",
+    status: "planned",
+    modules: [
+      {
+        id: "landscape",
+        title: "The landscape",
+        lessons: [
+          "Model families: Llama, Qwen, DeepSeek, Mistral",
+          "Open weights vs open source",
+          "Licences that actually matter",
+        ],
+      },
+      {
+        id: "choose",
+        title: "Choosing",
+        lessons: ["Reading benchmarks without being fooled", "Datasets and where they come from", "Choosing a model for a job"],
+      },
+    ],
+  },
+  {
+    slug: "hardware",
+    number: "18",
+    title: "AI hardware & GPUs",
+    short: "Why memory bandwidth rules everything",
+    blurb:
+      "GPU anatomy, VRAM arithmetic, bandit interconnects, training versus inference, and cost per token.",
+    status: "planned",
+    modules: [
+      {
+        id: "gpu",
+        title: "The GPU",
+        lessons: ["What a GPU actually does", "Memory bandwidth is the bottleneck", "VRAM arithmetic"],
+      },
+      {
+        id: "systems",
+        title: "Systems",
+        lessons: ["Training vs inference hardware", "Interconnects and clusters", "Cost per token"],
       },
     ],
   },

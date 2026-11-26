@@ -11,7 +11,14 @@ export type VisualKind =
   | "chain"
   | "vector-space"
   | "matrix-grid"
-  | "distribution-bars";
+  | "distribution-bars"
+  | "token-grid"
+  | "attention-matrix"
+  | "scaling-plot"
+  | "pixel-grid"
+  | "diffusion-strip"
+  | "lora-rank"
+  | "waveform";
 
 export type NoticeTone = "note" | "warn" | "tip";
 

@@ -1,32 +1,36 @@
 # AllStuffData
 
-Free, visual-first lessons on how AI actually works. **14 tracks, 30 modules, 119 lessons
-mapped** — no account, no paywall, no locked chapters.
+Free, visual-first lessons on how AI actually works. **18 tracks, 144 lessons mapped,
+85 written** — no account, no paywall, no locked chapters.
 
 The shape is a course player: **tracks → modules → lessons → short steps**, with one idea
 and one animated visual per step.
 
 ## Status
 
-| # | Track | Lessons | State |
-|---|---|---|---|
-| 01 | Foundations | 8 | ✅ written |
-| 02 | Math for AI | 8 | ✅ written |
-| 03 | Neural nets from scratch | 10 | planned |
-| 04 | Transformers & LLMs | 10 | planned |
-| 05 | Training LLMs | 10 | planned |
-| 06 | Inference & serving | 9 | planned |
-| 07 | Prompting & RAG | 8 | planned |
-| 08 | Agents & harness | 10 | planned |
-| 09 | Coding agents (Claude Code) | 9 | planned |
-| 10 | Image generation | 8 | planned |
-| 11 | Fine-tuning & LoRA | 8 | planned |
-| 12 | MLOps for AI | 8 | planned |
-| 13 | Safety & red-teaming | 7 | planned |
-| 14 | Capstone projects | 6 | planned |
+| # | Track | Lessons | Written | State |
+|---|---|---|---|---|
+| 01 | Foundations | 8 | 8 | ✅ live |
+| 02 | Math for AI | 8 | 8 | ✅ live |
+| 03 | Neural nets from scratch | 10 | 10 | ✅ live |
+| 04 | Transformers & LLMs | 10 | 10 | ✅ live |
+| 05 | Training LLMs | 10 | 10 | ✅ live |
+| 06 | Inference & serving | 9 | 0 | planned |
+| 07 | Prompting & RAG | 8 | 0 | planned |
+| 08 | Agents & harness | 10 | 10 | ✅ live |
+| 09 | Coding agents (Claude Code) | 9 | 0 | planned |
+| 10 | Image generation | 8 | 8 | ✅ live |
+| 11 | Video generation | 6 | 6 | ✅ live |
+| 12 | Audio & speech | 7 | 7 | ✅ live |
+| 13 | Fine-tuning & LoRA | 8 | 8 | ✅ live |
+| 14 | MLOps for AI | 8 | 0 | planned |
+| 15 | Safety & red-teaming | 7 | 0 | planned |
+| 16 | Capstone projects | 6 | 0 | planned |
+| 17 | Open models & data | 6 | 0 | planned |
+| 18 | AI hardware & GPUs | 6 | 0 | planned |
 
-`16 / 119` lessons are written. Planned lessons are listed by title in the public
-curriculum — the roadmap is visible, not hidden behind a signup.
+Every lesson title is public in `/curriculum`, including the ones still being written.
+The roadmap is the product; nothing is hidden behind a signup.
 
 ## Run
 
@@ -40,9 +44,8 @@ npm start
 ## Routes
 
 - `/` — landing page (tracks, status, the “why free” note)
-- `/curriculum` — every track, module and lesson, with what is written
-- `/foundations/1` … `/foundations/8`
-- `/math/1` … `/math/8`
+- `/curriculum` — every track, module and lesson
+- `/{track}/{lesson}` — e.g. `/transformers/3`, `/audio/2`
 - `?step=3` — deep link to a step (1-based)
 - `←` / `→` — move between steps
 
@@ -54,31 +57,41 @@ src/
     page.tsx                        # landing
     curriculum/page.tsx             # full syllabus
     [track]/[lesson]/page.tsx       # static lesson route
-    layout.tsx, globals.css
   components/
     AppShell, TopBar, Sidebar       # chrome
     LessonView                      # step state, keyboard nav, deep links
-    visuals/                        # 13 reusable SVG primitives + switch
+    visuals/                        # 18 SVG primitives + switch
   content/
-    curriculum.ts                   # the full syllabus (titles only)
-    lessons/
-      foundations.ts, math.ts       # authored steps
-      index.ts                      # track → lesson-slug → content
+    curriculum.ts                   # full syllabus (titles)
+    lessons/                        # authored steps per track
+      index.ts
     index.ts                        # merges plan + content, stats, navigation
     types.ts
   lib/
-    progress.ts                     # localStorage progress (key: asd.progress.v2)
+    progress.ts                     # localStorage (key: asd.progress.v2)
 ```
+
+## Visual kit
+
+`pipeline`, `table-vector`, `scatter-fit`, `loss-curve`, `gradient-ball`,
+`training-loop`, `dual-curve`, `network-graph`, `function-plot`, `chain`,
+`vector-space`, `matrix-grid`, `distribution-bars`, `token-grid`,
+`attention-matrix`, `scaling-plot`, `pixel-grid`, `diffusion-strip`,
+`lora-rank`, `waveform`.
+
+Interactive: loss curve, gradient descent (learning rate + step), tokenizer,
+attention rows, diffusion noise slider, LoRA rank slider.
+
+All primitives share one `Canvas` (card, grid, vignette, caption) and the same colour
+tokens, so new lessons feel native instead of bolted on.
 
 ## Adding a lesson
 
-1. Add the title to the right module in `content/curriculum.ts` (this adds it to the
-   sidebar and curriculum page, marked `soon`).
+1. Add the title to the right module in `content/curriculum.ts`.
 2. Add the steps under that numeric slug in `content/lessons/<track>.ts`.
-3. Use an existing visual kind, or add one primitive to `components/visuals` and a case to
-   the `Visual` switch.
+3. Use an existing visual kind, or add a primitive and a case to the switch.
 
-A lesson step is data:
+A step is data:
 
 ```ts
 {
@@ -92,36 +105,20 @@ A lesson step is data:
 }
 ```
 
-## Visual kit
-
-`pipeline`, `table-vector`, `scatter-fit`, `loss-curve`, `gradient-ball`,
-`training-loop`, `dual-curve`, `network-graph`, `function-plot`, `chain`,
-`vector-space`, `matrix-grid`, `distribution-bars`.
-
-All share one `Canvas` (card, grid, vignette, caption) and the same colour tokens, so new
-lessons feel native instead of bolted on. Two are interactive: the loss curve and
-gradient descent.
-
 ## Progress
 
 localStorage only, key `asd.progress.v2`, shape
 `{ maxStep: { "track/lesson": n } }`. A lesson counts as complete once its last step is
 reached. `readProgress` / `writeProgress` are the only storage touch points.
 
-When accounts arrive: Clerk for auth, Supabase table
-`progress(user_id text primary key, max_step jsonb, updated_at timestamptz)`, merge with
-`max(local, remote)` on sign-in. Nothing else changes.
+Later: Clerk for auth, Supabase `progress(user_id, max_step jsonb, updated_at)`, merge
+with `max(local, remote)`. No content lives in the database — lessons are static files,
+which keeps the free tier free.
 
 ## Deploy
 
 1. Push to GitHub.
 2. Import in Vercel — framework auto-detected, no env vars.
 3. All written lessons are statically generated; no server or database on the free tier.
-
-## Design notes
-
-Warm paper + ink + a single indigo accent, amber for errors/what-if, green for success.
-Dark theme swaps CSS variables under `[data-theme="dark"]`. Content structure is inspired
-by sequenced technical courses; the visual language and copy are original.
 
 Rationale and roadmap: `docs/plans/2026-11-25-allstuffdata-design.md`.

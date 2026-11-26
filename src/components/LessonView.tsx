@@ -183,7 +183,7 @@ export function LessonView({ track, lesson }: { track: TrackEntry; lesson: Lesso
           </header>
 
           <div className="h-[380px] sm:h-[440px] xl:h-[500px]">
-            <Visual kind={step.visual.kind} props={step.visual.props} />
+            <Visual key={step.id} kind={step.visual.kind} props={step.visual.props} />
           </div>
 
           <StepRail steps={steps} index={index} onSelect={go} />

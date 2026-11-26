@@ -134,7 +134,7 @@ export function Sidebar() {
       <div className="border-t border-line px-5 py-4">
         <div className="flex items-center justify-between font-mono text-[10px] text-muted">
           <span className="uppercase tracking-[0.14em]">Progress</span>
-          <span>{done} lessons</span>
+          <span>{done} {done === 1 ? "lesson" : "lessons"}</span>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
           <div

@@ -14,6 +14,13 @@ import { Chain } from "./chain";
 import { VectorSpace } from "./vector-space";
 import { MatrixGrid } from "./matrix-grid";
 import { DistributionBars } from "./distribution-bars";
+import { TokenGrid } from "./token-grid";
+import { AttentionMatrix } from "./attention-matrix";
+import { ScalingPlot } from "./scaling-plot";
+import { PixelGrid } from "./pixel-grid";
+import { DiffusionStrip } from "./diffusion-strip";
+import { LoraRank } from "./lora-rank";
+import { Waveform } from "./waveform";
 
 type Props = { kind: VisualKind; props?: Record<string, unknown> };
 
@@ -45,6 +52,20 @@ export function Visual({ kind, props = {} }: Props) {
       return <MatrixGrid p={props} />;
     case "distribution-bars":
       return <DistributionBars p={props} />;
+    case "token-grid":
+      return <TokenGrid p={props} />;
+    case "attention-matrix":
+      return <AttentionMatrix p={props} />;
+    case "scaling-plot":
+      return <ScalingPlot p={props} />;
+    case "pixel-grid":
+      return <PixelGrid p={props} />;
+    case "diffusion-strip":
+      return <DiffusionStrip p={props} />;
+    case "lora-rank":
+      return <LoraRank p={props} />;
+    case "waveform":
+      return <Waveform p={props} />;
     default:
       return null;
   }

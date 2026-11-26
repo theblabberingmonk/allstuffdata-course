@@ -23,6 +23,14 @@ const FNS = {
     f: (x: number) => 1.5 * Math.sin(0.9 * x) + 1.1,
     label: "f(x) = 1.5·sin(0.9x) + 1.1",
   },
+  relu: {
+    f: (x: number) => Math.max(0, x) * 1.15 - 0.7,
+    label: "ReLU: max(0, x)",
+  },
+  sigmoid: {
+    f: (x: number) => 4.2 / (1 + Math.exp(-1.4 * x)) - 1.4,
+    label: "sigmoid, scaled",
+  },
 };
 
 type FnKey = keyof typeof FNS;

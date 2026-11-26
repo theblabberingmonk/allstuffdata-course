@@ -69,7 +69,9 @@ export default function Home() {
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Where to start</p>
-                <h2 className="mt-1 text-[22px] font-semibold tracking-tight">Two tracks, written end to end</h2>
+                <h2 className="mt-1 text-[22px] font-semibold tracking-tight">
+                  {tracks.filter((t) => t.status === "live").length} tracks, written end to end
+                </h2>
               </div>
               <Link href="/curriculum" className="text-[12.5px] font-medium text-accent hover:underline">
                 All {stats.tracks} tracks →
@@ -108,7 +110,9 @@ export default function Home() {
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">The whole map</p>
-                <h2 className="mt-1 text-[22px] font-semibold tracking-tight">Fourteen tracks, in public</h2>
+                <h2 className="mt-1 text-[22px] font-semibold tracking-tight">
+                  {stats.tracks} tracks, in public
+                </h2>
               </div>
               <p className="max-w-[420px] text-[12px] leading-relaxed text-muted">
                 Planned lessons are listed with their titles. Nothing is hidden until you pay — the

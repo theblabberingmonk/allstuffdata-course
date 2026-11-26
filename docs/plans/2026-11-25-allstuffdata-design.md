@@ -8,17 +8,18 @@
 
 Scope expanded from one track to the full curriculum.
 
-- **14 tracks / 30 modules / 119 lessons** are now listed publicly in
-  `src/content/curriculum.ts`, with 16 lessons written (Foundations 8, Math for AI 8).
-- The syllabus is benchmarked against Fanout's public structure (AI Research: 12 modules /
-  108 lessons; ML Math: 12 modules / 301 micro-lessons), but reorganised for the
-  byte-sized visual format and with no paid tiers.
-- Routes changed from `/foundations/[lesson]` to `/[track]/[lesson]`; `/` is now a
-  landing page and `/curriculum` is the public syllabus.
-- Five new visual primitives: `function-plot`, `chain`, `vector-space`, `matrix-grid`,
-  `distribution-bars`. Thirteen total.
+- **18 tracks / 36 modules / 144 lessons** are now listed publicly in
+  `src/content/curriculum.ts`, with **85 lessons written** (Foundations, Math, Neural nets,
+  Transformers, Training LLMs, Agents, Image, Video, Audio, Fine-tuning).
+- Added multimodal tracks (video generation, audio & speech) and reference tracks
+  (open models & data, hardware & GPUs).
+- Ten new visual primitives since v1: `function-plot`, `chain`, `vector-space`,
+  `matrix-grid`, `distribution-bars`, `token-grid`, `attention-matrix`, `scaling-plot`,
+  `pixel-grid`, `diffusion-strip`, `lora-rank`, `waveform`.
+- Six primitives are interactive: loss curve, gradient descent, tokenizer, attention
+  rows, diffusion noise, LoRA rank.
+- Routes are `/[track]/[lesson]`; `/` is a landing page and `/curriculum` is the syllabus.
 - Progress keys are namespaced `track/lesson` (storage key `asd.progress.v2`).
-- Written lessons are statically generated; planned lessons are listed but have no route.
 
 ## 1. What this is
 
