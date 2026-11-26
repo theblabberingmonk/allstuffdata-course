@@ -1,4 +1,4 @@
-import type { Lesson } from "./types";
+import type { Lesson, LessonContent } from "../types";
 
 /**
  * Track 01 — Foundations.
@@ -594,3 +594,11 @@ export const foundationsBySlug = new Map(foundations.map((l) => [l.slug, l]));
 export function getLesson(slug: string): Lesson | undefined {
   return foundationsBySlug.get(slug);
 }
+
+/** Authored content keyed by numeric slug, merged with the curriculum tree. */
+export const foundationsContent: Record<string, LessonContent> = Object.fromEntries(
+  foundations.map((l) => [
+    l.slug,
+    { title: l.title, summary: l.summary, minutes: l.minutes, steps: l.steps },
+  ]),
+);

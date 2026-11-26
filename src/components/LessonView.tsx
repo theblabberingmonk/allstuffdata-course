@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { foundations } from "@/content/foundations";
-import type { Lesson, NoticeTone } from "@/content/types";
+import { nextLesson, type LessonEntry, type TrackEntry } from "@/content";
+import type { LessonStep, NoticeTone } from "@/content/types";
 import { isLessonComplete, markStep, useProgress } from "@/lib/progress";
 import { Visual } from "./visuals";
 
@@ -26,7 +26,15 @@ function NoticeBox({ tone, text }: { tone: NoticeTone; text: string }) {
   return (
     <div className={`mt-4 rounded-xl border px-3.5 py-3 ${styles.box}`}>
       <div className="flex items-center gap-1.5">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className={styles.ink}>
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          className={styles.ink}
+        >
           <circle cx="12" cy="12" r="9" />
           <path d="M12 8v5M12 16.5v.01" strokeLinecap="round" />
         </svg>
@@ -38,11 +46,11 @@ function NoticeBox({ tone, text }: { tone: NoticeTone; text: string }) {
 }
 
 function StepRail({
-  lesson,
+  steps,
   index,
   onSelect,
 }: {
-  lesson: Lesson;
+  steps: LessonStep[];
   index: number;
   onSelect: (i: number) => void;
 }) {
@@ -51,11 +59,11 @@ function StepRail({
       <div className="flex items-center justify-between">
         <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">In this lesson</span>
         <span className="hidden font-mono text-[9.5px] text-muted sm:block">
-          ← → to step · {index + 1}/{lesson.steps.length}
+          ← → to step · {index + 1}/{steps.length}
         </span>
       </div>
       <div className="hide-scrollbar mt-3 flex gap-1 overflow-x-auto">
-        {lesson.steps.map((s, i) => {
+        {steps.map((s, i) => {
           const active = i === index;
           const done = i < index;
           return (
@@ -98,17 +106,17 @@ function StepRail({
   );
 }
 
-export function LessonView({ lesson }: { lesson: Lesson }) {
+export function LessonView({ track, lesson }: { track: TrackEntry; lesson: LessonEntry }) {
   const [index, setIndex] = useState(0);
   const progress = useProgress();
-  const last = lesson.steps.length - 1;
-  const step = lesson.steps[index];
+
+  const steps = lesson.content?.steps ?? [];
+  const last = steps.length - 1;
+  const step = steps[Math.min(index, last)];
   const isLast = index === last;
-  const complete = isLessonComplete(progress, lesson.slug);
+  const complete = isLessonComplete(progress, track.slug, lesson.slug, steps.length);
+  const next = nextLesson(track.slug, lesson.slug);
 
-  const nextLesson = foundations[foundations.findIndex((l) => l.slug === lesson.slug) + 1];
-
-  // Deep link: /foundations/4?step=3 (1-based in the URL, 0-based in state).
   useEffect(() => {
     const raw = new URLSearchParams(window.location.search).get("step");
     const n = raw ? Number(raw) : NaN;
@@ -117,12 +125,12 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
   }, []);
 
   useEffect(() => {
-    markStep(lesson.slug, index);
+    markStep(track.slug, lesson.slug, index);
     const url = new URL(window.location.href);
     if (index === 0) url.searchParams.delete("step");
     else url.searchParams.set("step", String(index + 1));
     window.history.replaceState(null, "", url);
-  }, [index, lesson.slug]);
+  }, [index, lesson.slug, track.slug]);
 
   const go = useCallback(
     (i: number) => {
@@ -143,6 +151,8 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [go, index]);
 
+  if (!step) return null;
+
   const kicker = step.kicker ? (KICKER_LABEL[step.kicker] ?? step.kicker) : null;
 
   return (
@@ -151,11 +161,15 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
         <section className="min-w-0 flex-1">
           <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <div className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">
-                <span>01 Foundations</span>
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">
+                <Link href="/curriculum" className="transition hover:text-ink">
+                  {track.number} {track.title}
+                </Link>
+                <span className="text-line">/</span>
+                <span>{lesson.moduleTitle}</span>
                 <span className="text-line">/</span>
                 <span>
-                  Lesson {lesson.order} of {foundations.length}
+                  Lesson {lesson.order} of {track.lessons.length}
                 </span>
               </div>
               <h1 className="mt-1.5 text-[24px] font-semibold leading-tight tracking-tight sm:text-[28px]">
@@ -163,8 +177,8 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
               </h1>
             </div>
             <div className="flex items-center gap-1.5 pb-1 font-mono text-[10px] text-muted">
-              <span className="rounded-full border border-line px-2 py-[3px]">{lesson.minutes} min</span>
-              <span className="rounded-full border border-line px-2 py-[3px]">{lesson.steps.length} steps</span>
+              <span className="rounded-full border border-line px-2 py-[3px]">{lesson.content?.minutes} min</span>
+              <span className="rounded-full border border-line px-2 py-[3px]">{steps.length} steps</span>
             </div>
           </header>
 
@@ -172,7 +186,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
             <Visual kind={step.visual.kind} props={step.visual.props} />
           </div>
 
-          <StepRail lesson={lesson} index={index} onSelect={go} />
+          <StepRail steps={steps} index={index} onSelect={go} />
         </section>
 
         <aside className="w-full shrink-0 space-y-4 xl:w-[352px]">
@@ -186,7 +200,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
                 <span />
               )}
               <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">
-                Step {index + 1}/{lesson.steps.length}
+                Step {index + 1}/{steps.length}
               </span>
             </div>
 
@@ -212,9 +226,9 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
                 Back
               </button>
               {isLast ? (
-                nextLesson ? (
+                next ? (
                   <Link
-                    href={`/foundations/${nextLesson.slug}`}
+                    href={`/${next.track.slug}/${next.lesson.slug}`}
                     className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-ink px-3 py-2 text-[12px] font-semibold text-cream transition hover:opacity-85"
                   >
                     Next lesson
@@ -224,7 +238,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
                   </Link>
                 ) : (
                   <span className="flex flex-1 items-center justify-center rounded-lg bg-good/15 px-3 py-2 text-[12px] font-semibold text-good">
-                    Track finished
+                    Course finished
                   </span>
                 )
               ) : (
@@ -269,15 +283,15 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
                   ? "Saved in this browser. The sidebar count is updated."
                   : "Reaching the last step is what marks a lesson done."}
               </p>
-              {nextLesson ? (
+              {next ? (
                 <Link
-                  href={`/foundations/${nextLesson.slug}`}
+                  href={`/${next.track.slug}/${next.lesson.slug}`}
                   className="mt-3 block truncate text-[12px] font-medium text-accent hover:underline"
                 >
-                  Up next · {nextLesson.title} →
+                  Up next · {next.track.number} {next.track.title}, lesson {next.lesson.order} →
                 </Link>
               ) : (
-                <p className="mt-3 text-[12px] text-muted">That is the end of Foundations. Track 02 is next.</p>
+                <p className="mt-3 text-[12px] text-muted">That is every written lesson so far.</p>
               )}
             </div>
           ) : null}

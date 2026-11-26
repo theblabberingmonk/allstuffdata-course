@@ -3,11 +3,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "AllStuffData — AI, byte-sized",
+    default: "AllStuffData — AI, free forever",
     template: "%s · AllStuffData",
   },
   description:
-    "Short, visual lessons on how AI actually works: learning, LLMs, agents, image models and fine-tuning.",
+    "Free, visual lessons on how AI actually works: foundations, maths, transformers, LLM training, agents, image models and fine-tuning. No account, no paywall.",
   metadataBase: new URL("https://allstuffdata.vercel.app"),
 };
 

@@ -1,27 +1,32 @@
 # AllStuffData
 
-Byte-sized, visual-first lessons on how AI actually works — learning, LLMs, agents, image
-models, fine-tuning. Built like a course player: **tracks → lessons → short steps**, one
-idea and one animated visual per step.
+Free, visual-first lessons on how AI actually works. **14 tracks, 30 modules, 119 lessons
+mapped** — no account, no paywall, no locked chapters.
 
-Live target: `allstuffdata.vercel.app` (not deployed yet).
+The shape is a course player: **tracks → modules → lessons → short steps**, with one idea
+and one animated visual per step.
 
 ## Status
 
-| Track | Lessons | State |
-|---|---|---|
-| 01 Foundations | 8 | ✅ written, all visuals implemented |
-| 02 Neural nets from scratch | 10 | planned |
-| 03 Tokens & inference | 7 | planned |
-| 04 Training LLMs | 9 | planned |
-| 05 Prompting & RAG | 7 | planned |
-| 06 Agentic dev | 8 | planned |
-| 07 Coding agents (Claude Code) | 8 | planned |
-| 08 Image generation | 7 | planned |
-| 09 LoRA & fine-tuning | 6 | planned |
+| # | Track | Lessons | State |
+|---|---|---|---|
+| 01 | Foundations | 8 | ✅ written |
+| 02 | Math for AI | 8 | ✅ written |
+| 03 | Neural nets from scratch | 10 | planned |
+| 04 | Transformers & LLMs | 10 | planned |
+| 05 | Training LLMs | 10 | planned |
+| 06 | Inference & serving | 9 | planned |
+| 07 | Prompting & RAG | 8 | planned |
+| 08 | Agents & harness | 10 | planned |
+| 09 | Coding agents (Claude Code) | 9 | planned |
+| 10 | Image generation | 8 | planned |
+| 11 | Fine-tuning & LoRA | 8 | planned |
+| 12 | MLOps for AI | 8 | planned |
+| 13 | Safety & red-teaming | 7 | planned |
+| 14 | Capstone projects | 6 | planned |
 
-Foundations is complete: 47 steps across 8 lessons, with interactive loss and
-gradient-descent visualisations.
+`16 / 119` lessons are written. Planned lessons are listed by title in the public
+curriculum — the roadmap is visible, not hidden behind a signup.
 
 ## Run
 
@@ -32,65 +37,91 @@ npm run build      # type-check + static generation (the gate)
 npm start
 ```
 
+## Routes
+
+- `/` — landing page (tracks, status, the “why free” note)
+- `/curriculum` — every track, module and lesson, with what is written
+- `/foundations/1` … `/foundations/8`
+- `/math/1` … `/math/8`
+- `?step=3` — deep link to a step (1-based)
+- `←` / `→` — move between steps
+
 ## Structure
 
 ```
 src/
   app/
-    foundations/[lesson]/page.tsx   # static lesson route
-    layout.tsx, page.tsx            # redirects / → /foundations/1
-    globals.css                     # Tailwind v4 theme tokens + dark theme
+    page.tsx                        # landing
+    curriculum/page.tsx             # full syllabus
+    [track]/[lesson]/page.tsx       # static lesson route
+    layout.tsx, globals.css
   components/
     AppShell, TopBar, Sidebar       # chrome
     LessonView                      # step state, keyboard nav, deep links
-    visuals/                        # 8 reusable SVG primitives + switch
+    visuals/                        # 13 reusable SVG primitives + switch
   content/
-    types.ts                        # Lesson / LessonStep / VisualKind
-    tracks.ts                       # all 9 tracks (8 marked "soon")
-    foundations.ts                  # track 01 content
+    curriculum.ts                   # the full syllabus (titles only)
+    lessons/
+      foundations.ts, math.ts       # authored steps
+      index.ts                      # track → lesson-slug → content
+    index.ts                        # merges plan + content, stats, navigation
+    types.ts
   lib/
-    progress.ts                     # localStorage progress + useProgress()
+    progress.ts                     # localStorage progress (key: asd.progress.v2)
 ```
 
-**Content is data.** A lesson is `{ slug, order, title, steps[] }`; each step names a
-`visual.kind` and passes props. Adding a lesson means editing `foundations.ts`, not
-writing a page.
+## Adding a lesson
 
-**One visual kit.** `pipeline`, `table-vector`, `scatter-fit`, `loss-curve`,
-`gradient-ball`, `training-loop`, `dual-curve`, `network-graph` — all share the same
-`Canvas` wrapper and colour tokens, so they look like one system.
+1. Add the title to the right module in `content/curriculum.ts` (this adds it to the
+   sidebar and curriculum page, marked `soon`).
+2. Add the steps under that numeric slug in `content/lessons/<track>.ts`.
+3. Use an existing visual kind, or add one primitive to `components/visuals` and a case to
+   the `Visual` switch.
 
-## Routes
+A lesson step is data:
 
-- `/` → redirects to `/foundations/1`
-- `/foundations/[1-8]` — a lesson
-- `/foundations/4?step=3` — deep link to a step (1-based)
-- `←` / `→` move between steps
+```ts
+{
+  id: "slope",
+  title: "The slope is a direction",
+  kicker: "Concept",
+  body: ["…", "…"],
+  visual: { kind: "gradient-ball", props: { w: 7.6, lr: 0.35, steps: 3 } },
+  notice: { tone: "warn", text: "…" },
+  pseudocode: "grad = dLoss/dw",
+}
+```
 
-## Progress (no accounts yet)
+## Visual kit
 
-Progress lives in `localStorage` under `asd.progress.v1` as
-`{ maxStep: Record<lessonSlug, number> }`. A lesson counts as complete once its last
-step is reached. `readProgress` / `writeProgress` are the only storage touch points, so
-Clerk + Supabase sync can be added later without touching components.
+`pipeline`, `table-vector`, `scatter-fit`, `loss-curve`, `gradient-ball`,
+`training-loop`, `dual-curve`, `network-graph`, `function-plot`, `chain`,
+`vector-space`, `matrix-grid`, `distribution-bars`.
+
+All share one `Canvas` (card, grid, vignette, caption) and the same colour tokens, so new
+lessons feel native instead of bolted on. Two are interactive: the loss curve and
+gradient descent.
+
+## Progress
+
+localStorage only, key `asd.progress.v2`, shape
+`{ maxStep: { "track/lesson": n } }`. A lesson counts as complete once its last step is
+reached. `readProgress` / `writeProgress` are the only storage touch points.
+
+When accounts arrive: Clerk for auth, Supabase table
+`progress(user_id text primary key, max_step jsonb, updated_at timestamptz)`, merge with
+`max(local, remote)` on sign-in. Nothing else changes.
 
 ## Deploy
 
-1. Push the repo to GitHub.
-2. Import it in Vercel (framework auto-detected, no env vars needed).
-3. Every route is statically generated — no server work, no database, free tier.
-
-Later, when accounts are added:
-
-- **Clerk** for auth (free to 10k MAU).
-- **Supabase** table `progress(user_id text primary key, max_step jsonb, updated_at)`.
-- Merge on sign-in: `max(localMaxStep, remoteMaxStep)`.
+1. Push to GitHub.
+2. Import in Vercel — framework auto-detected, no env vars.
+3. All written lessons are statically generated; no server or database on the free tier.
 
 ## Design notes
 
-Warm paper + ink + a single indigo accent, with an amber highlight for "error" and green
-for "success". Dark theme swaps CSS variables under `[data-theme="dark"]`; no duplicated
-styles. The visual language is deliberately its own — not a pixel copy of the reference
-site it takes its structure from.
+Warm paper + ink + a single indigo accent, amber for errors/what-if, green for success.
+Dark theme swaps CSS variables under `[data-theme="dark"]`. Content structure is inspired
+by sequenced technical courses; the visual language and copy are original.
 
-Full design rationale: `docs/plans/2026-11-25-allstuffdata-design.md`.
+Rationale and roadmap: `docs/plans/2026-11-25-allstuffdata-design.md`.

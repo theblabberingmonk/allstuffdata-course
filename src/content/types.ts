@@ -6,7 +6,12 @@ export type VisualKind =
   | "gradient-ball"
   | "training-loop"
   | "dual-curve"
-  | "network-graph";
+  | "network-graph"
+  | "function-plot"
+  | "chain"
+  | "vector-space"
+  | "matrix-grid"
+  | "distribution-bars";
 
 export type NoticeTone = "note" | "warn" | "tip";
 
@@ -33,11 +38,40 @@ export interface Lesson {
   steps: LessonStep[];
 }
 
-export interface TrackMeta {
+/** The authored part of a lesson, without its position in a track. */
+export type LessonContent = Pick<Lesson, "title" | "summary" | "minutes" | "steps">;
+
+export interface ModuleSpec {
+  id: string;
+  title: string;
+  lessons: string[];
+}
+
+export type TrackStatus = "live" | "building" | "planned";
+
+export interface TrackSpec {
   slug: string;
   number: string;
   title: string;
+  /** One line, shown under the title on cards. */
+  short: string;
   blurb: string;
-  status: "available" | "planned";
-  lessonCount: number;
+  status: TrackStatus;
+  modules: ModuleSpec[];
+}
+
+/** A lesson after merging the curriculum plan with authored content. */
+export interface LessonEntry {
+  slug: string;
+  order: number;
+  title: string;
+  moduleId: string;
+  moduleTitle: string;
+  ready: boolean;
+  content?: LessonContent;
+}
+
+export interface TrackEntry extends TrackSpec {
+  lessons: LessonEntry[];
+  readyCount: number;
 }

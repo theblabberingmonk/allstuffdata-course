@@ -9,6 +9,11 @@ import { GradientBall } from "./gradient-ball";
 import { TrainingLoop } from "./training-loop";
 import { DualCurve } from "./dual-curve";
 import { NetworkGraph } from "./network-graph";
+import { FunctionPlot } from "./function-plot";
+import { Chain } from "./chain";
+import { VectorSpace } from "./vector-space";
+import { MatrixGrid } from "./matrix-grid";
+import { DistributionBars } from "./distribution-bars";
 
 type Props = { kind: VisualKind; props?: Record<string, unknown> };
 
@@ -30,6 +35,16 @@ export function Visual({ kind, props = {} }: Props) {
       return <DualCurve p={props} />;
     case "network-graph":
       return <NetworkGraph p={props} />;
+    case "function-plot":
+      return <FunctionPlot p={props} />;
+    case "chain":
+      return <Chain p={props} />;
+    case "vector-space":
+      return <VectorSpace p={props} />;
+    case "matrix-grid":
+      return <MatrixGrid p={props} />;
+    case "distribution-bars":
+      return <DistributionBars p={props} />;
     default:
       return null;
   }

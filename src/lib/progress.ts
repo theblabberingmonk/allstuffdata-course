@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { foundations } from "@/content/foundations";
+import { lessonKey, tracks } from "@/content";
 
-const KEY = "asd.progress.v1";
+const KEY = "asd.progress.v2";
 const EVENT = "asd:progress";
 
 export type Progress = { maxStep: Record<string, number> };
@@ -35,21 +35,33 @@ export function writeProgress(next: Progress) {
 }
 
 /** Record the furthest step reached in a lesson. Never moves backwards. */
-export function markStep(lessonSlug: string, stepIndex: number) {
+export function markStep(trackSlug: string, lessonSlug: string, stepIndex: number) {
+  const key = lessonKey(trackSlug, lessonSlug);
   const current = readProgress();
-  const prev = current.maxStep[lessonSlug] ?? -1;
+  const prev = current.maxStep[key] ?? -1;
   if (stepIndex <= prev) return;
-  writeProgress({ maxStep: { ...current.maxStep, [lessonSlug]: stepIndex } });
+  writeProgress({ maxStep: { ...current.maxStep, [key]: stepIndex } });
 }
 
-export function isLessonComplete(progress: Progress, slug: string): boolean {
-  const lesson = foundations.find((l) => l.slug === slug);
-  if (!lesson) return false;
-  return (progress.maxStep[slug] ?? -1) >= lesson.steps.length - 1;
+export function isLessonComplete(
+  progress: Progress,
+  trackSlug: string,
+  lessonSlug: string,
+  stepCount: number,
+): boolean {
+  return (progress.maxStep[lessonKey(trackSlug, lessonSlug)] ?? -1) >= stepCount - 1;
 }
 
-export function completedCount(progress: Progress): number {
-  return foundations.filter((l) => isLessonComplete(progress, l.slug)).length;
+export function trackCompletedCount(progress: Progress, trackSlug: string): number {
+  const track = tracks.find((t) => t.slug === trackSlug);
+  if (!track) return 0;
+  return track.lessons.filter(
+    (l) => l.ready && l.content && isLessonComplete(progress, trackSlug, l.slug, l.content.steps.length),
+  ).length;
+}
+
+export function totalCompletedCount(progress: Progress): number {
+  return tracks.reduce((n, t) => n + trackCompletedCount(progress, t.slug), 0);
 }
 
 export function useProgress(): Progress {
