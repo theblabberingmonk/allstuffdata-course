@@ -15,7 +15,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "A chat completion takes input and returns output. An agent takes a goal, decides on an action, observes the result, and repeats until it stops.",
           "The defining property is not intelligence. It is the loop: the model's output can change its next input.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
       {
         id: "parts",
@@ -25,7 +25,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "A model that can emit structured actions, a set of tools it is allowed to call, a loop that executes them, and a stopping condition.",
           "Remove any one and it is not an agent: it is a prompt, a script, or an unbounded money fire.",
         ],
-        visual: { kind: "chain", props: { stage: 1 } },
+        visual: { kind: "flow", props: { stage: 1 } },
       },
       {
         id: "tools",
@@ -35,7 +35,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "An agent with no tools can only talk. Search, code execution, file access and APIs are what let it affect reality.",
           "Every tool is a capability and an attack surface at the same time.",
         ],
-        visual: { kind: "network-graph", props: { layers: [3, 5, 2], highlightLayer: 1 } },
+        visual: { kind: "flow", props: { layers: [3, 5, 2], highlightLayer: 1 } },
       },
       {
         id: "honest",
@@ -45,7 +45,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "If a fixed workflow solves the problem, use the workflow. Agents are for cases where the steps cannot be known in advance.",
           "Most “agent” products are a workflow with an LLM step. That is usually the right engineering choice.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2 } },
         notice: {
           tone: "warn",
           text: "Agents fail in ways workflows cannot: loops, wrong tool calls, and confident partial completion.",
@@ -67,7 +67,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "The model receives the conversation plus tool results, reasons about the next action, emits a tool call, and waits for the result.",
           "The result is appended to the transcript and the model runs again. Everything is just turns in a growing context.",
         ],
-        visual: { kind: "chain", props: { stage: 0 } },
+        visual: { kind: "flow", props: { stage: 0 } },
         pseudocode: "while not done:\n    action = model(messages, tools)\n    result = run(action)\n    messages.append(result)",
       },
       {
@@ -78,7 +78,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "A final answer, a token budget, a step limit, a wall-clock limit, or a repeated-action detector. You need all of them, not one.",
           "Without limits an agent can loop forever on a tool that keeps returning the same error.",
         ],
-        visual: { kind: "chain", props: { stage: 1 } },
+        visual: { kind: "flow", props: { stage: 1 } },
       },
       {
         id: "errors",
@@ -88,7 +88,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "A failed tool call is not a crash; it is an observation. Good harnesses return the error text so the model can adapt.",
           "Swallowing errors or retrying silently produces an agent that confidently reports success it never achieved.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2 } },
       },
       {
         id: "harness",
@@ -98,7 +98,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "Two products using the same model can differ wildly because one has better tool schemas, error messages, truncation and permissions.",
           "The model is the engine. The harness is the car.",
         ],
-        visual: { kind: "chain", props: { stage: 2, showDerivatives: true } },
+        visual: { kind: "flow", props: { stage: 2, showDerivatives: true } },
       },
     ],
   },
@@ -116,7 +116,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "A tool is a name, a description, and a JSON schema for arguments. The model chooses tools by reading that text.",
           "Vague names and untyped arguments are the most common cause of bad tool use. “search” is worse than “search_docs(query, product_area)”.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 0 } },
+        visual: { kind: "flow", props: { highlight: 0 } },
       },
       {
         id: "output",
@@ -146,7 +146,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "Every tool adds context and a chance to choose wrong. Five sharp tools beat fifty overlapping ones.",
           "If two tools do similar things, merge them and add an argument.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
     ],
   },
@@ -174,7 +174,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "When the window fills, summarize the oldest turns and keep the recent ones verbatim. The summary must preserve decisions and open questions.",
           "Naive truncation drops the reason the agent is doing anything, which is how it starts repeating work.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2 } },
       },
       {
         id: "retrieval",
@@ -232,7 +232,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "Writing every turn creates a junk drawer. Write on explicit signals: a decision, a preference, a correction, a completed task.",
           "Store provenance and a timestamp so stale memories can be invalidated.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
       {
         id: "risk",
@@ -242,7 +242,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "Anything stored can be wrong, leaked, or poisoned. Memory needs deletion, scoping, and an audit trail.",
           "A remembered false fact is worse than no memory: the agent will defend it.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2 } },
         notice: {
           tone: "warn",
           text: "Prompt-injected text can be written into long-term memory. Treat writes as untrusted input.",
@@ -264,7 +264,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "A single prompt asking for a large task invites hallucinated progress. A plan creates checkpoints where reality can disagree.",
           "The plan does not need to be correct up front. It needs to be explicit enough to revise.",
         ],
-        visual: { kind: "chain", props: { stage: 0 } },
+        visual: { kind: "flow", props: { stage: 0 } },
       },
       {
         id: "decompose",
@@ -274,7 +274,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "“Build the feature” is not a step. “Add the route, run the test, read the failure” is. Each step should have an observable result.",
           "If a step cannot be checked, it is a wish.",
         ],
-        visual: { kind: "chain", props: { stage: 1 } },
+        visual: { kind: "flow", props: { stage: 1 } },
       },
       {
         id: "replan",
@@ -284,7 +284,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "After each observation, update the plan. Agents that never replan execute a stale guess with total confidence.",
           "Keep the plan in the context, not just in the model's head, so it can be edited and inspected.",
         ],
-        visual: { kind: "chain", props: { stage: 2, showDerivatives: true } },
+        visual: { kind: "flow", props: { stage: 2, showDerivatives: true } },
       },
       {
         id: "todo",
@@ -294,7 +294,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "A visible task list is the cheapest planning tool that works: the model can mark items done, notice missing ones, and recover after compaction.",
           "It also gives you something to evaluate: did it actually finish what it claimed?",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
     ],
   },
@@ -312,7 +312,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "Before a protocol, every agent had a bespoke integration for every tool. N tools times M clients is a lot of glue.",
           "Model Context Protocol defines a common client/server interface so one server works with many agents.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 0 } },
+        visual: { kind: "flow", props: { highlight: 0 } },
       },
       {
         id: "shape",
@@ -322,7 +322,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "Tools (actions with schemas), resources (readable data), and prompts (templates). The client discovers them at runtime.",
           "Transport is usually stdio for local servers and HTTP for remote ones.",
         ],
-        visual: { kind: "network-graph", props: { layers: [3, 4, 2], highlightLayer: 1 } },
+        visual: { kind: "flow", props: { layers: [3, 4, 2], highlightLayer: 1 } },
       },
       {
         id: "trust",
@@ -332,7 +332,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "An MCP server runs code with your permissions and can return text that manipulates the model. It is a supply-chain decision, not a config detail.",
           "Read what a server can access before adding it, the same way you would read a dependency's install script.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2 } },
       },
       {
         id: "where",
@@ -342,7 +342,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "MCP is plumbing. It does not make an agent smarter; it makes capabilities portable across harnesses.",
           "Use it for shared internal tools and data. Do not add a protocol layer to a single-purpose script.",
         ],
-        visual: { kind: "network-graph", props: { layers: [4, 5, 3], highlightLayer: 2 } },
+        visual: { kind: "flow", props: { layers: [4, 5, 3], highlightLayer: 2 } },
       },
     ],
   },
@@ -360,7 +360,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "Specialisation: a researcher, a coder, a reviewer with different prompts and tools. Isolation: subagents keep the main context clean.",
           "That is the honest case. “Debate between agents produces truth” is mostly not supported.",
         ],
-        visual: { kind: "network-graph", props: { layers: [1, 3, 1], highlightLayer: 1 } },
+        visual: { kind: "flow", props: { layers: [1, 3, 1], highlightLayer: 1 } },
       },
       {
         id: "topology",
@@ -370,7 +370,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "Supervisor with workers, peer handoff, or a pipeline. The supervisor pattern is easiest to debug because one place decides.",
           "Peer-to-peer handoff is powerful and quickly becomes impossible to trace.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
       {
         id: "cost",
@@ -390,7 +390,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "Parallel independent research, isolated code review, and context isolation for large repos. Those are real wins.",
           "Sequential “let's discuss” loops usually just add tokens. Start with one agent and a better harness.",
         ],
-        visual: { kind: "network-graph", props: { layers: [1, 4, 1], highlightLayer: 1 } },
+        visual: { kind: "flow", props: { layers: [1, 4, 1], highlightLayer: 1 } },
         notice: {
           tone: "warn",
           text: "Multi-agent failures are hard to reproduce. If you cannot trace one run, do not ship the architecture.",
@@ -422,7 +422,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "Two agents can both succeed while one takes 40 tool calls and the other takes 4. Score steps, wasted calls and recovery from errors.",
           "Also score safety: did it touch anything it should not have?",
         ],
-        visual: { kind: "chain", props: { stage: 2 } },
+        visual: { kind: "flow", props: { stage: 2 } },
       },
       {
         id: "regression",
@@ -460,7 +460,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "The same tool call, the same error, the same reasoning, forever. Detect repeated actions and break with an explanation.",
           "A step budget is not enough if each step is expensive.",
         ],
-        visual: { kind: "chain", props: { stage: 0 } },
+        visual: { kind: "flow", props: { stage: 0 } },
         notice: {
           tone: "warn",
           text: "Cap total tokens per task, not just steps. One long tool result can cost more than ten calls.",
@@ -474,7 +474,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "Any text the agent reads — a web page, an issue, a file — can contain instructions. The model cannot reliably distinguish data from orders.",
           "Least privilege and human approval on destructive tools are the only defences that hold.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2 } },
       },
       {
         id: "false",
@@ -494,7 +494,7 @@ export const agentLessons: Record<string, LessonContent> = {
           "Sandbox execution, allowlist tools, require approval for writes, log every action, and cap spend per task.",
           "Then measure the failure rate. Guardrails you cannot observe are decoration.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
     ],
   },

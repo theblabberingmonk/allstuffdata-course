@@ -173,7 +173,7 @@ export const trackSpecs: TrackSpec[] = [
     short: "Make it fast and cheap",
     blurb:
       "Prefill, decode, KV cache, batching, quantisation, speculative decoding, and the cost arithmetic behind them.",
-    status: "planned",
+    status: "live",
     modules: [
       {
         id: "math",
@@ -205,7 +205,7 @@ export const trackSpecs: TrackSpec[] = [
     short: "Structure, retrieval, evaluation",
     blurb:
       "Prompts as programs, structured output, tool calling, embeddings, chunking, reranking and honest evals.",
-    status: "planned",
+    status: "live",
     modules: [
       {
         id: "prompt",
@@ -269,7 +269,7 @@ export const trackSpecs: TrackSpec[] = [
     short: "Claude Code in practice",
     blurb:
       "Repo context, CLAUDE.md, subagents, hooks, skills, permissions, review loops and parallel agents.",
-    status: "planned",
+    status: "live",
     modules: [
       {
         id: "work",
@@ -401,7 +401,7 @@ export const trackSpecs: TrackSpec[] = [
     short: "Reproducible, shippable, observable",
     blurb:
       "Experiment tracking, data versioning, pipelines, evaluation gates, containers, monitoring and cost.",
-    status: "planned",
+    status: "live",
     modules: [
       {
         id: "repro",
@@ -422,7 +422,7 @@ export const trackSpecs: TrackSpec[] = [
     short: "Break it, then defend it",
     blurb:
       "Threat models, prompt injection, jailbreaks, exfiltration, tool-use risk and defences that survive contact.",
-    status: "planned",
+    status: "live",
     modules: [
       {
         id: "attack",
@@ -448,7 +448,7 @@ export const trackSpecs: TrackSpec[] = [
     short: "Build the whole thing",
     blurb:
       "Six builds that force every earlier track to connect: RAG, fine-tuning, an agent harness, a tiny GPT, image control, evals.",
-    status: "planned",
+    status: "live",
     modules: [
       {
         id: "builds",
@@ -471,7 +471,7 @@ export const trackSpecs: TrackSpec[] = [
     short: "What exists and how to choose",
     blurb:
       "Model families, licences, benchmarks, datasets and the trade-offs behind picking one. The landscape, without the hype.",
-    status: "planned",
+    status: "live",
     modules: [
       {
         id: "landscape",
@@ -496,7 +496,7 @@ export const trackSpecs: TrackSpec[] = [
     short: "Why memory bandwidth rules everything",
     blurb:
       "GPU anatomy, VRAM arithmetic, bandit interconnects, training versus inference, and cost per token.",
-    status: "planned",
+    status: "live",
     modules: [
       {
         id: "gpu",

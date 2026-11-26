@@ -385,7 +385,7 @@ export const neuralNetLessons: Record<string, LessonContent> = {
           "RMSNorm drops the mean subtraction and divides by the root mean square. Fewer operations, one less statistic, almost the same effect.",
           "Most modern LLMs use RMSNorm for exactly that reason: at billions of tokens, a 5% cheaper normalisation is real money.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
       {
         id: "where",
@@ -461,7 +461,7 @@ export const neuralNetLessons: Record<string, LessonContent> = {
           "Data → standardise → linear → ReLU → dropout → linear → softmax → cross-entropy → Adam → early stopping.",
           "That is a complete, respectable baseline. Most tabular problems never need anything more exotic.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
       {
         id: "hyper",
@@ -495,7 +495,7 @@ export const neuralNetLessons: Record<string, LessonContent> = {
           "Check shapes, then the gradient, then the data. A network that learns nothing is usually a bug, not a hyperparameter.",
           "Next track: attention, the mechanism that made this recipe scale to language.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2 } },
       },
     ],
   },

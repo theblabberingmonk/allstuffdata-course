@@ -18,7 +18,8 @@ export type VisualKind =
   | "pixel-grid"
   | "diffusion-strip"
   | "lora-rank"
-  | "waveform";
+  | "waveform"
+  | "flow";
 
 export type NoticeTone = "note" | "warn" | "tip";
 

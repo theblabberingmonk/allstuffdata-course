@@ -112,7 +112,7 @@ export const audioLessons: Record<string, LessonContent> = {
           "Audio → features → encoder → decoder → text. Modern systems are end-to-end: a transformer consumes spectrogram frames and emits text tokens.",
           "Whisper-style models are trained on hundreds of thousands of hours of weakly labelled audio across many languages.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
       {
         id: "streaming",
@@ -122,7 +122,7 @@ export const audioLessons: Record<string, LessonContent> = {
           "Batch transcription waits for the whole file. Streaming transcribes chunks as they arrive, with a latency budget and partial hypotheses.",
           "Streaming is harder: the model must revise earlier words without rewriting the whole transcript.",
         ],
-        visual: { kind: "chain", props: { stage: 1 } },
+        visual: { kind: "flow", props: { stage: 1 } },
       },
       {
         id: "errors",
@@ -164,7 +164,7 @@ export const audioLessons: Record<string, LessonContent> = {
           "Classic TTS had separate stages: text normalisation, phonemes, acoustic model, vocoder. Neural TTS collapsed most of it into one model.",
           "Modern systems predict audio tokens autoregressively, then a decoder turns tokens into a waveform.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2 } },
       },
       {
         id: "prosody",
@@ -212,7 +212,7 @@ export const audioLessons: Record<string, LessonContent> = {
           "Give the model a short reference clip and it conditions generation on a speaker embedding. No fine-tuning, no hours of data.",
           "That is impressive and it is also the entire deepfake problem in one sentence.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
       {
         id: "embedding",
@@ -242,7 +242,7 @@ export const audioLessons: Record<string, LessonContent> = {
           "Voice is biometric. Cloning without consent is fraud in most jurisdictions and a trust problem everywhere.",
           "Provenance watermarks and consent records are the minimum, not a nice-to-have.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2 } },
         notice: {
           tone: "warn",
           text: "Do not ship voice cloning without an explicit consent flow and a way to report impersonation.",
@@ -274,7 +274,7 @@ export const audioLessons: Record<string, LessonContent> = {
           "Text prompts, melody, chords, tempo, reference audio and stems are all conditions. Each one narrows the output.",
           "The best systems let you regenerate a section while keeping the rest, which requires a model that respects boundaries.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
       {
         id: "stems",
@@ -312,7 +312,7 @@ export const audioLessons: Record<string, LessonContent> = {
           "Listen → transcribe → think → speak, or an end-to-end speech model that skips the text middle. Both are used.",
           "The hard part is that all four stages share one latency budget of roughly 500–800ms before conversation feels wrong.",
         ],
-        visual: { kind: "chain", props: { stage: 0 } },
+        visual: { kind: "flow", props: { stage: 0 } },
       },
       {
         id: "barge",
@@ -346,7 +346,7 @@ export const audioLessons: Record<string, LessonContent> = {
           "Talking over the user, hallucinated confirmations, misheard numbers, and loops when ASR returns nonsense.",
           "Read back critical values (“you said 4:15, correct?”) rather than trusting the transcript.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
     ],
   },

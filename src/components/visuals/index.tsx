@@ -21,6 +21,7 @@ import { PixelGrid } from "./pixel-grid";
 import { DiffusionStrip } from "./diffusion-strip";
 import { LoraRank } from "./lora-rank";
 import { Waveform } from "./waveform";
+import { Flow } from "./flow";
 
 type Props = { kind: VisualKind; props?: Record<string, unknown> };
 
@@ -66,6 +67,8 @@ export function Visual({ kind, props = {} }: Props) {
       return <LoraRank p={props} />;
     case "waveform":
       return <Waveform p={props} />;
+    case "flow":
+      return <Flow p={props} />;
     default:
       return null;
   }

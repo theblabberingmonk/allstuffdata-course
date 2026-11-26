@@ -45,7 +45,7 @@ export const videoLessons: Record<string, LessonContent> = {
           "Nobody generates raw pixels for long clips. Latent video, temporal compression and keyframe interpolation are all ways to make the problem smaller.",
           "The visible quality of a video model is often decided by its compression scheme, not its sampler.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
     ],
   },
@@ -63,7 +63,7 @@ export const videoLessons: Record<string, LessonContent> = {
           "Image models compress height and width. Video models also compress time: 8× spatial and 4× temporal is typical, which is 256× fewer numbers.",
           "The decoder reconstructs a full clip, so the latent must preserve motion as well as appearance.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 0 } },
+        visual: { kind: "flow", props: { highlight: 0 } },
       },
       {
         id: "patches",
@@ -131,7 +131,7 @@ export const videoLessons: Record<string, LessonContent> = {
           "Models learn typical motion: hair falls, water flows, cameras pan. Violating those priors looks wrong even when every frame is sharp.",
           "That is why generated crowds and hands still fail: the motion is high-frequency and constrained.",
         ],
-        visual: { kind: "chain", props: { stage: 2 } },
+        visual: { kind: "flow", props: { stage: 2 } },
       },
       {
         id: "metrics",
@@ -159,7 +159,7 @@ export const videoLessons: Record<string, LessonContent> = {
           "Text encoder → latent video diffusion transformer → 3D decoder. The text is injected through cross-attention or concatenated embeddings.",
           "Sora-style systems are DiTs on spatio-temporal latents; earlier systems stacked image models over time.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
       {
         id: "data",
@@ -179,7 +179,7 @@ export const videoLessons: Record<string, LessonContent> = {
           "At enough scale, models learn approximations of object permanence, gravity and cause and effect — because those predict the next frames.",
           "It is not a simulator. It is a very good pattern matcher that fails at the edges of its data.",
         ],
-        visual: { kind: "chain", props: { stage: 1 } },
+        visual: { kind: "flow", props: { stage: 1 } },
       },
       {
         id: "limits",
@@ -231,7 +231,7 @@ export const videoLessons: Record<string, LessonContent> = {
           "Generate 10 seconds, then condition the next clip on the last frame plus a summary of what happened.",
           "Drift accumulates: colours, faces and camera direction slide over long sequences.",
         ],
-        visual: { kind: "chain", props: { stage: 3, showDerivatives: true } },
+        visual: { kind: "flow", props: { stage: 3, showDerivatives: true } },
       },
       {
         id: "workflow",
@@ -241,7 +241,7 @@ export const videoLessons: Record<string, LessonContent> = {
           "Storyboard → keyframes → image-to-video per shot → select → edit → upscale → add audio. Generation is one step in a pipeline.",
           "Tools that ignore the editing loop are demos, not products.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
     ],
   },
@@ -269,7 +269,7 @@ export const videoLessons: Record<string, LessonContent> = {
           "Optical flow, trajectory points or a reference video can guide how objects move. This is the video equivalent of ControlNet.",
           "The stronger the control, the more the model becomes an interpolator and the less it invents.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2 } },
       },
       {
         id: "physics",

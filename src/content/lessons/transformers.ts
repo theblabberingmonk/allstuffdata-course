@@ -25,7 +25,7 @@ export const transformerLessons: Record<string, LessonContent> = {
           "The classic answer is a recurrent network: read one token, update a hidden state, carry it forward. The state is the memory of everything read so far.",
           "It handles any length, but it is inherently sequential. Token 500 cannot be processed until token 499 is done.",
         ],
-        visual: { kind: "chain", props: { stage: 0 } },
+        visual: { kind: "flow", props: { stage: 0 } },
       },
       {
         id: "bottleneck",
@@ -35,7 +35,7 @@ export const transformerLessons: Record<string, LessonContent> = {
           "All information about the past must squeeze through one fixed-size vector. Early words get overwritten, and gradients have to travel back through every step.",
           "Long-range dependencies — pronoun resolution, code scope, a fact from page one — degrade exactly where they matter most.",
         ],
-        visual: { kind: "chain", props: { stage: 2, showDerivatives: true } },
+        visual: { kind: "flow", props: { stage: 2, showDerivatives: true } },
         notice: {
           tone: "warn",
           text: "Sequential processing also means you cannot use a GPU's parallelism. That is a speed problem and a quality problem at once.",
@@ -189,7 +189,7 @@ export const transformerLessons: Record<string, LessonContent> = {
           "Concatenate the heads' outputs and multiply by one more matrix to mix them back into the model dimension.",
           "That final projection is where the model decides which heads' opinions to trust.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
       {
         id: "cost",
@@ -199,7 +199,7 @@ export const transformerLessons: Record<string, LessonContent> = {
           "More heads means more small matrix multiplies, which are less efficient on a GPU than one big one. That is part of why grouped-query attention exists at inference time.",
           "In modern LLMs the number of key/value heads is often much smaller than the number of query heads — same quality, far less memory.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2 } },
       },
     ],
   },
@@ -265,7 +265,7 @@ export const transformerLessons: Record<string, LessonContent> = {
           "A block is attention followed by a small feed-forward network. Attention moves information between positions; the MLP transforms each position independently.",
           "That division of labour repeats identically in every block. GPT is this block stacked dozens of times.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 0 } },
+        visual: { kind: "flow", props: { highlight: 0 } },
       },
       {
         id: "residual",
@@ -275,7 +275,7 @@ export const transformerLessons: Record<string, LessonContent> = {
           "Each sublayer's output is added back to its input: x = x + f(x). The original signal survives, and gradients get a direct path backwards.",
           "Without residuals, deep stacks are nearly untrainable. With them, depth becomes an engineering choice.",
         ],
-        visual: { kind: "chain", props: { stage: 1 } },
+        visual: { kind: "flow", props: { stage: 1 } },
       },
       {
         id: "prenorm",
@@ -285,7 +285,7 @@ export const transformerLessons: Record<string, LessonContent> = {
           "Modern blocks normalise before each sublayer, not after. The residual path stays clean, which keeps the gradient scale stable at depth.",
           "This one ordering change is why 100-layer models train without babysitting.",
         ],
-        visual: { kind: "chain", props: { stage: 2, showDerivatives: true } },
+        visual: { kind: "flow", props: { stage: 2, showDerivatives: true } },
       },
       {
         id: "stack",
@@ -295,7 +295,7 @@ export const transformerLessons: Record<string, LessonContent> = {
           "Token embeddings → N blocks → final norm → output projection → next-token distribution. That is the whole GPT architecture.",
           "Everything else — RoPE, GQA, SwiGLU, MoE — is an optimisation inside this skeleton.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
     ],
   },
@@ -313,7 +313,7 @@ export const transformerLessons: Record<string, LessonContent> = {
           "Think of the residual stream as a wide bus that every block can read from and write to. Attention adds information from other positions; the MLP adds transformed features.",
           "No block owns the representation. They all accumulate into it, which is why interpretability researchers can trace features through it.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
       {
         id: "expand",
@@ -424,7 +424,7 @@ export const transformerLessons: Record<string, LessonContent> = {
           "Embed tokens, add position, run N blocks, normalise, project to vocabulary logits, softmax, sample. Append the sample and repeat.",
           "A small GPT is a few hundred lines. The hard part was finding the architecture, not implementing it.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
         pseudocode: "for _ in range(max_new):\n    logits = model(tokens)\n    next = sample(softmax(logits[-1]))\n    tokens.append(next)",
       },
       {

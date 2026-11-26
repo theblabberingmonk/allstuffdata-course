@@ -2,14 +2,22 @@
 
 import { C, Canvas, FONT } from "./Canvas";
 
-const HEADERS = ["area", "rooms", "age", "price"];
-const COL_X = [96, 226, 316, 406];
-const ROWS = [
+const HOUSING_HEADERS = ["area", "rooms", "age", "price"];
+const HOUSING_ROWS = [
   ["118", "3", "12", "412k"],
   ["74", "2", "31", "268k"],
   ["201", "5", "4", "655k"],
   ["92", "3", "18", "341k"],
   ["156", "4", "9", "498k"],
+];
+
+const GENERIC_HEADERS = ["name", "kind", "score", "label"];
+const GENERIC_ROWS = [
+  ["alpha", "metric", "0.82", "pass"],
+  ["beta", "metric", "0.64", "pass"],
+  ["gamma", "metric", "0.31", "fail"],
+  ["delta", "metric", "0.77", "pass"],
+  ["epsilon", "metric", "0.58", "pass"],
 ];
 
 const VECTOR = [0.42, -0.17, 0.88, 0.05];
@@ -20,10 +28,15 @@ export function TableVector({ p }: { p: Record<string, unknown> }) {
   const duplicate = Boolean(p.duplicate);
   const showMissing = Boolean(p.showMissing);
   const labelColumn = Number(p.labelColumn ?? 3);
+  const housing = p.variant === "housing";
+
+  const HEADERS = housing ? HOUSING_HEADERS : GENERIC_HEADERS;
+  const ROWS = housing ? HOUSING_ROWS : GENERIC_ROWS;
 
   const tableX = 52;
   const tableY = 132;
   const rowH = 54;
+  const COL_X = [96, 226, 316, 406];
 
   return (
     <Canvas caption={showVector ? "one row → one point in space" : "rows = examples, columns = measurements"}>

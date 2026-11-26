@@ -100,7 +100,7 @@ export const foundations: Lesson[] = [
           "Supervised learning starts with a table. Each row is one independent case: a house, an email, a patient. Each column is something you measured.",
           "The model never sees “houses”. It sees rows of numbers and tries to reproduce one column from the others.",
         ],
-        visual: { kind: "table-vector", props: { highlightRow: 0 } },
+        visual: { kind: "table-vector", props: { variant: "housing", highlightRow: 0 } },
       },
       {
         id: "features-label",
@@ -110,7 +110,7 @@ export const foundations: Lesson[] = [
           "The columns you feed in are features. The column you want out is the label. Everything else is bookkeeping.",
           "Choosing the label is the real design decision. “Will this customer churn?” and “how much will they spend?” need different labels, different data, and different models.",
         ],
-        visual: { kind: "table-vector", props: { highlightRow: 1, labelColumn: 2 } },
+        visual: { kind: "table-vector", props: { variant: "housing", highlightRow: 1, labelColumn: 2 } },
       },
       {
         id: "numbers",
@@ -120,7 +120,7 @@ export const foundations: Lesson[] = [
           "Models do arithmetic, so every feature must become a number: categories become indices or one-hot vectors, text becomes token ids, images become pixel grids.",
           "A row is therefore a vector — a point in space. Learning is mostly moving that point around until it sits near similar points.",
         ],
-        visual: { kind: "table-vector", props: { highlightRow: 2, showVector: true } },
+        visual: { kind: "table-vector", props: { variant: "housing", highlightRow: 2, showVector: true } },
         pseudocode: "row = [area, rooms, age]\n      [118,   3,     12]\nvec = embed(row)   # → [0.2, -1.4, 0.7, ...]",
       },
       {
@@ -131,7 +131,7 @@ export const foundations: Lesson[] = [
           "One row per independent case. If two rows describe the same event, your model will memorise rather than generalise. If a feature is only known after the label, you have leakage and a beautiful demo that fails in production.",
           "This is why data work is 80% of the job. The table is the specification.",
         ],
-        visual: { kind: "table-vector", props: { highlightRow: 3, duplicate: true } },
+        visual: { kind: "table-vector", props: { variant: "housing", highlightRow: 3, duplicate: true } },
       },
       {
         id: "garbage",
@@ -145,7 +145,7 @@ export const foundations: Lesson[] = [
           tone: "warn",
           text: "If a group is absent from the table, the model will still give that group an answer.",
         },
-        visual: { kind: "table-vector", props: { highlightRow: 4, showMissing: true } },
+        visual: { kind: "table-vector", props: { variant: "housing", highlightRow: 4, showMissing: true } },
       },
       {
         id: "rule",
@@ -155,7 +155,7 @@ export const foundations: Lesson[] = [
           "If you cannot describe your rows, you cannot trust your model. Feature lists, label definitions and collection dates are not paperwork; they are the model.",
           "Next: what a model does with those rows.",
         ],
-        visual: { kind: "table-vector", props: { highlightRow: 2, showVector: true } },
+        visual: { kind: "table-vector", props: { variant: "housing", highlightRow: 2, showVector: true } },
       },
     ],
   },

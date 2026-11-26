@@ -24,8 +24,8 @@ export default function CurriculumPage() {
             <h1 className="mt-2 text-[30px] font-semibold tracking-tight sm:text-[38px]">Curriculum</h1>
             <p className="mt-3 max-w-[620px] text-[14px] leading-relaxed text-muted">
               {stats.tracks} tracks, {stats.modules} modules, {stats.lessons} lessons. Every title is
-              listed — including the ones still being written. {stats.ready} lessons are ready to read
-              today; the rest are marked <span className="font-mono text-[11px]">soon</span>.
+              listed, every lesson is written, and everything is free. No account, no chapter
+              locked behind a payment.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-1.5">

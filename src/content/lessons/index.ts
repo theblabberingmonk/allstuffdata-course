@@ -9,6 +9,14 @@ import { finetuneLessons } from "./finetuning";
 import { agentLessons } from "./agents";
 import { audioLessons } from "./audio";
 import { videoLessons } from "./video-gen";
+import { inferenceLessons } from "./inference";
+import { codingAgentLessons } from "./coding-agents";
+import { promptingLessons } from "./prompting-rag";
+import { safetyLessons } from "./safety";
+import { mlopsLessons } from "./mlops";
+import { openModelLessons } from "./open-models";
+import { hardwareLessons } from "./hardware";
+import { capstoneLessons } from "./capstone";
 
 /**
  * Authored lessons, keyed by track slug and then by numeric lesson slug.
@@ -25,4 +33,12 @@ export const lessonContent: Record<string, Record<string, LessonContent>> = {
   agents: agentLessons,
   audio: audioLessons,
   "video-gen": videoLessons,
+  inference: inferenceLessons,
+  "coding-agents": codingAgentLessons,
+  "prompting-rag": promptingLessons,
+  safety: safetyLessons,
+  mlops: mlopsLessons,
+  "open-models": openModelLessons,
+  hardware: hardwareLessons,
+  capstone: capstoneLessons,
 };

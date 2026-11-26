@@ -67,7 +67,7 @@ export const imageLessons: Record<string, LessonContent> = {
           "An autoencoder compresses an image into a smaller grid of features — often 8× smaller in each dimension, so 64× fewer numbers.",
           "It is trained to reconstruct, so the latent must preserve what matters visually.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 0 } },
+        visual: { kind: "flow", props: { highlight: 0 } },
       },
       {
         id: "latent",
@@ -87,7 +87,7 @@ export const imageLessons: Record<string, LessonContent> = {
           "A decoder upsamples the generated latent back to pixels. The decoder is frozen during diffusion training, so it is a fixed translator.",
           "Its artefacts become the model's artefacts: if the VAE cannot render text, no prompt will fix it.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2 } },
       },
       {
         id: "tradeoff",
@@ -174,7 +174,7 @@ export const imageLessons: Record<string, LessonContent> = {
           "The noise schedule decides how much is removed at each step. Too aggressive early and structure is lost; too timid and you need hundreds of steps.",
           "DDPM, DDIM, Euler and DPM-Solver are different discretisations of the same reverse process.",
         ],
-        visual: { kind: "chain", props: { stage: 1 } },
+        visual: { kind: "flow", props: { stage: 1 } },
       },
       {
         id: "seed",
@@ -212,7 +212,7 @@ export const imageLessons: Record<string, LessonContent> = {
           "The model is trained both with the prompt and with an empty prompt. That gives two predictions for the same noisy image.",
           "The difference between them is the direction the prompt is pushing.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
       {
         id: "extrapolate",
@@ -222,7 +222,7 @@ export const imageLessons: Record<string, LessonContent> = {
           "Guidance combines them: prediction = uncond + scale · (cond − uncond). Scale 1 is normal, scale 7 means “push much harder toward the prompt”.",
           "Extrapolating beyond the training distribution is exactly why high guidance produces saturated, over-contrasted images.",
         ],
-        visual: { kind: "chain", props: { stage: 2, showDerivatives: true } },
+        visual: { kind: "flow", props: { stage: 2, showDerivatives: true } },
         pseudocode: "eps = eps_uncond + s * (eps_cond - eps_uncond)",
       },
       {
@@ -281,7 +281,7 @@ export const imageLessons: Record<string, LessonContent> = {
           "Newer systems accept an instruction — “make it night” — and edit the latent directly, without a mask you drew by hand.",
           "They are trained on paired before/after data, which is expensive to collect and easy to get wrong.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2 } },
       },
       {
         id: "seams",
@@ -309,7 +309,7 @@ export const imageLessons: Record<string, LessonContent> = {
           "A prompt can describe a pose but cannot specify where the left elbow goes. Text leaves geometry underdetermined.",
           "ControlNet adds a spatial condition: a depth map, a pose skeleton, an edge map, or a scribble.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 0 } },
+        visual: { kind: "flow", props: { highlight: 0 } },
       },
       {
         id: "copy",
@@ -339,7 +339,7 @@ export const imageLessons: Record<string, LessonContent> = {
           "Product shots, architectural renders, character consistency and storyboarding: anywhere composition must be repeatable.",
           "Prompt-only generation is for exploration. Control is for production.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1 } },
       },
     ],
   },
@@ -377,7 +377,7 @@ export const imageLessons: Record<string, LessonContent> = {
           "Adapters can be combined with weights, which is how people mix a style LoRA with a character LoRA.",
           "They can also conflict. Two adapters pushing the same weights in different directions produce mush.",
         ],
-        visual: { kind: "pipeline", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2 } },
       },
       {
         id: "limits",
