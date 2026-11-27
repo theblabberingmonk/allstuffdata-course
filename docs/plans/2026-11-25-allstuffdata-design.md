@@ -9,7 +9,7 @@
 Scope expanded from one track to the full curriculum.
 
 - **18 tracks / 36 modules / 144 lessons** are now listed publicly in
-  `src/content/curriculum.ts`, and **all 144 are written** (576 steps), covering text,
+  `src/content/curriculum.ts`, and **all 144 are written** (600 steps), covering text,
   image, video and audio, plus inference, agents, safety, MLOps, open models, hardware and
   capstone projects.
 - Thirty-one visual primitives; six are interactive (loss, gradient descent, tokenizer,

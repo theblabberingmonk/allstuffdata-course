@@ -43,7 +43,7 @@ export function LatencyBudget({ p }: { p: Record<string, unknown> }) {
               stroke={active ? C.ink : "transparent"}
               strokeWidth={1.5}
             />
-            <text x={x + Math.max(2, w - 2) / 2} y={204} textAnchor="middle" fontSize={9.5} fontFamily={FONT.mono} fill={C.paper}>
+            <text x={x + Math.max(2, w - 2) / 2} y={204} textAnchor="middle" fontSize={9.5} fontFamily={FONT.mono} fill={active ? C.paper : C.ink}>
               {seg.ms}
             </text>
           </g>

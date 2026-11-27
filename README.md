@@ -30,7 +30,7 @@ and one animated visual per step.
 | 18 | AI hardware & GPUs | 6 | ✅ live |
 
 **144 / 144 written.** Every lesson is a real page with 4–6 steps, a visual, and usually
-pseudocode. 576 steps total.
+pseudocode. 600 steps total.
 
 ## Run
 
