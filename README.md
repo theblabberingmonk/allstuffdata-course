@@ -79,7 +79,9 @@ src/
 `training-loop`, `dual-curve`, `network-graph`, `function-plot`, `chain`,
 `vector-space`, `matrix-grid`, `distribution-bars`, `token-grid`,
 `attention-matrix`, `scaling-plot`, `pixel-grid`, `diffusion-strip`,
-`lora-rank`, `waveform`, `flow`.
+`lora-rank`, `waveform`, `flow`, `agent-loop`, `rag-flow`, `kv-cache`,
+`latency-budget`, `gate-diagram`, `quant-scale`, `transformer-block`,
+`training-stages`, `threat-map`, `ml-pipeline`.
 
 Interactive: loss curve, gradient descent (learning-rate slider + step button),
 tokenizer (click tokens), attention matrix (click a query row), diffusion

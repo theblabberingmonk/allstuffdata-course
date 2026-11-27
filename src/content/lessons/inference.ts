@@ -45,7 +45,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "Decode wastes bandwidth on one sequence. Batch 32 sequences and you move the weights once for 32 tokens.",
           "That is the entire economic argument for continuous batching: same weights, many more tokens per second.",
         ],
-        visual: { kind: "flow", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1, stages: ["Queue", "Batch", "Decode"] } },
       },
     ],
   },
@@ -63,7 +63,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "Without a cache, generating token 100 would re-run attention over all 99 previous tokens, every step. Quadratic work for linear output.",
           "So we store the keys and values for every past token and append one new pair per step.",
         ],
-        visual: { kind: "attention-matrix", props: { row: 4, mask: true } },
+        visual: { kind: "kv-cache", props: { highlight: 5 } },
       },
       {
         id: "size",
@@ -73,7 +73,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "KV bytes = 2 · layers · heads · head_dim · tokens · bytes_per_value. For Llama-3-8B at 8k context in fp16 that is about 1GB per sequence.",
           "Forty concurrent users at 32k context do not fit on one 80GB GPU, no matter how small the weights are.",
         ],
-        visual: { kind: "table-vector", props: { highlightRow: 3, showVector: true } },
+        visual: { kind: "kv-cache", props: { highlight: 7 } },
         pseudocode: "kv = 2 * L * H * D * T * bytes",
       },
       {
@@ -94,7 +94,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "Naive allocation reserves the maximum context per request and wastes most of it. PagedAttention stores the cache in fixed-size blocks, like virtual memory.",
           "That is the core trick behind vLLM's throughput. It is an operating-systems idea applied to GPUs.",
         ],
-        visual: { kind: "flow", props: { highlight: 2 } },
+        visual: { kind: "kv-cache", props: { highlight: 2 } },
       },
     ],
   },
@@ -112,7 +112,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "Collect N requests, pad them to the longest prompt, run them together, return when all finish.",
           "Simple, and wasteful: short requests wait for long ones, and padding burns compute on nothing.",
         ],
-        visual: { kind: "flow", props: { highlight: 0 } },
+        visual: { kind: "flow", props: { highlight: 0, stages: ["Requests", "Batch", "Return"] } },
       },
       {
         id: "continuous",
@@ -122,7 +122,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "Add and remove sequences at every decode step. When one finishes, a new request takes its slot immediately.",
           "Throughput jumps several-fold. Latency for an individual request can rise under load, which is the trade you are managing.",
         ],
-        visual: { kind: "flow", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1, stages: ["Requests", "Batch", "Return"] } },
       },
       {
         id: "load",
@@ -171,7 +171,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "The cache scales with context and concurrency, not with model size. It is usually what actually limits batch size.",
           "A 70B model at 4-bit may fit, then serve two users because the cache eats the rest.",
         ],
-        visual: { kind: "distribution-bars", props: { mode: "two", showValues: true } },
+        visual: { kind: "flow", props: { highlight: 1, stages: ["Weights", "KV cache", "Overhead"] } },
       },
       {
         id: "training",
@@ -257,7 +257,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "Store weights (and sometimes activations) at lower precision: fp16 → int8 → 4-bit. The maths stays similar; the memory shrinks.",
           "At 4-bit an 8B model is ~4GB instead of 16GB, which is the difference between a server and a laptop.",
         ],
-        visual: { kind: "distribution-bars", props: { mode: "two", highlight: 1, showValues: true } },
+        visual: { kind: "quant-scale", props: { highlight: 3 } },
       },
       {
         id: "methods",
@@ -267,7 +267,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "GPTQ and AWQ quantise weights with calibration data. GGUF/k-quants target CPU and mixed hardware. Bitsandbytes does on-the-fly 4/8-bit.",
           "Quality loss is usually small at 8-bit, modest at 4-bit, and obvious below that for small models.",
         ],
-        visual: { kind: "flow", props: { highlight: 1 } },
+        visual: { kind: "quant-scale", props: { highlight: 2 } },
       },
       {
         id: "speed",
@@ -305,7 +305,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "A small draft model proposes several tokens. The large model scores them all in one forward pass and accepts the ones it agrees with.",
           "Because verification is parallel, you can produce multiple tokens per expensive step.",
         ],
-        visual: { kind: "flow", props: { stage: 1 } },
+        visual: { kind: "flow", props: { highlight: 1, stages: ["Draft", "Verify", "Accept"] } },
       },
       {
         id: "accept",
@@ -325,7 +325,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "Medusa adds extra prediction heads instead of a separate model. Lookahead decoding and n-gram drafting skip the draft model entirely.",
           "All of them trade extra memory or compute for fewer sequential steps.",
         ],
-        visual: { kind: "flow", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 0, stages: ["Medusa", "Lookahead", "N-gram"] } },
       },
       {
         id: "when",
@@ -353,7 +353,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "A chat reply needs a first token in under a second. A voice agent needs under 500ms. A batch summariser can take minutes.",
           "Write the budget down as numbers before choosing hardware or a model.",
         ],
-        visual: { kind: "table-vector", props: { highlightRow: 0, showVector: true } },
+        visual: { kind: "latency-budget", props: { highlight: 2 } },
       },
       {
         id: "arithmetic",
@@ -374,7 +374,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "Smaller model, quantisation, bigger batches, prefix caching, speculative decoding, shorter outputs, and routing easy requests to a cheap model.",
           "Routing is usually the biggest win and the least discussed.",
         ],
-        visual: { kind: "flow", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1, stages: ["Cap", "Cache", "Route"] } },
       },
       {
         id: "honest",
@@ -402,7 +402,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "One process, one model, continuous batching. That covers most internal tools and many products.",
           "If the model fits and traffic is modest, stop here. Complexity is not a virtue.",
         ],
-        visual: { kind: "flow", props: { layers: [3, 4, 2], highlightLayer: 1 } },
+        visual: { kind: "flow", props: { highlight: 0, stages: ["Router", "Replicas", "GPUs"] } },
       },
       {
         id: "replicas",
@@ -412,7 +412,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "Multiple GPU replicas behind a router. Prefix-aware routing sends requests with the same system prompt to the same replica so the KV cache can be reused.",
           "A queue in front absorbs bursts and gives you a place to enforce timeouts.",
         ],
-        visual: { kind: "flow", props: { highlight: 1 } },
+        visual: { kind: "flow", props: { highlight: 1, stages: ["Router", "Prefix cache", "Replica"] } },
       },
       {
         id: "sharding",
@@ -422,7 +422,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "Tensor parallelism splits each layer across GPUs. Pipeline parallelism splits layers into stages. Expert parallelism splits MoE experts.",
           "Each adds communication. NVLink is fast; ethernet is not. Topology becomes the model's problem.",
         ],
-        visual: { kind: "flow", props: { layers: [4, 6, 6, 4], highlightLayer: 2 } },
+        visual: { kind: "flow", props: { highlight: 0, stages: ["Tensor", "Pipeline", "Expert"] } },
       },
       {
         id: "ops",
@@ -432,7 +432,7 @@ export const inferenceLessons: Record<string, LessonContent> = {
           "Warm pools, model loading time, rolling upgrades, admission control, per-tenant quotas and observability.",
           "Most inference incidents are capacity and deployment incidents, not model incidents.",
         ],
-        visual: { kind: "flow", props: { highlight: 2 } },
+        visual: { kind: "flow", props: { highlight: 2, stages: ["Warm pool", "Rollout", "Quotas"] } },
       },
     ],
   },

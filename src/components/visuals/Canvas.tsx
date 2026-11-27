@@ -39,6 +39,7 @@ export const C = {
   muted: "var(--color-muted)",
   line: "var(--color-line)",
   paper: "var(--color-paper)",
+  cream: "var(--color-cream)",
   accent: "var(--color-accent)",
   accentSoft: "var(--color-accent-soft)",
   amber: "var(--color-amber)",

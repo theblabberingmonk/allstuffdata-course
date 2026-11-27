@@ -164,7 +164,7 @@ export const finetuneLessons: Record<string, LessonContent> = {
           "QLoRA stores the frozen base model in 4-bit NormalFloat, cutting memory roughly 4×. The adapters remain in higher precision.",
           "Compute happens by dequantising blocks on the fly, so gradients still flow accurately into the adapters.",
         ],
-        visual: { kind: "lora-rank", props: { rank: 16 } },
+        visual: { kind: "quant-scale", props: { highlight: 3 } },
       },
       {
         id: "double",

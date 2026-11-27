@@ -15,7 +15,7 @@ export const capstoneLessons: Record<string, LessonContent> = {
           "Choose 50–500 documents with clear structure: product docs, a public handbook, a set of papers. Avoid anything whose licence you cannot explain.",
           "Every answer must cite a chunk. If you cannot point to the source, the demo is a chatbot with extra steps.",
         ],
-        visual: { kind: "flow", props: { highlight: 0 } },
+        visual: { kind: "rag-flow", props: { stage: 0 } },
       },
       {
         id: "index",
@@ -25,7 +25,7 @@ export const capstoneLessons: Record<string, LessonContent> = {
           "Chunk on headings, 400–800 tokens with overlap. Store title, section path and URL. Embed with one model and keep it fixed.",
           "Use hybrid search if you have identifiers or error codes; pure vector will miss them.",
         ],
-        visual: { kind: "token-grid", props: { highlight: 2 } },
+        visual: { kind: "rag-flow", props: { stage: 1 } },
       },
       {
         id: "answer",
@@ -35,7 +35,7 @@ export const capstoneLessons: Record<string, LessonContent> = {
           "Retrieve, rerank, then prompt with numbered passages and require the model to cite ids. Reject answers with no supporting passage.",
           "Return “I don't know” when the top score is below a threshold — and measure how often that happens.",
         ],
-        visual: { kind: "table-vector", props: { highlightRow: 3, showVector: true } },
+        visual: { kind: "rag-flow", props: { stage: 5 } },
       },
       {
         id: "eval",

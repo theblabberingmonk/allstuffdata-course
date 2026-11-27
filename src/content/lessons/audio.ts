@@ -332,7 +332,7 @@ export const audioLessons: Record<string, LessonContent> = {
           "ASR 150ms + LLM first token 300ms + TTS first chunk 150ms already puts you at 600ms before network jitter.",
           "Every hop you remove is worth more than a model upgrade. Colocate, stream and cache.",
         ],
-        visual: { kind: "table-vector", props: { highlightRow: 2, showVector: true } },
+        visual: { kind: "latency-budget", props: { highlight: 2 } },
         notice: {
           tone: "note",
           text: "Measure time-to-first-audio, not total generation time. That is what the caller experiences.",

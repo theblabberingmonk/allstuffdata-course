@@ -15,7 +15,7 @@ export const promptingLessons: Record<string, LessonContent> = {
           "A prompt has a role, an instruction, context, examples, constraints, and an output contract. Most bad prompts are missing the constraint or the contract.",
           "It is a specification written in prose, and like any spec it can be ambiguous, incomplete, or contradictory.",
         ],
-        visual: { kind: "flow", props: { highlight: 1 } },
+        visual: { kind: "rag-flow", props: { highlight: 1 } },
       },
       {
         id: "specific",
@@ -45,7 +45,7 @@ export const promptingLessons: Record<string, LessonContent> = {
           "Prompts live in version control, have owners, and are evaluated before changes ship. A prompt edit is a behaviour change.",
           "If you cannot roll it back, you do not control it.",
         ],
-        visual: { kind: "flow", props: { stage: 1 } },
+        visual: { kind: "rag-flow", props: { stage: 1 } },
       },
     ],
   },
@@ -83,7 +83,7 @@ export const promptingLessons: Record<string, LessonContent> = {
           "Parse against the schema. On failure, send the error back once with the invalid output. If it fails twice, fall back to a safe default.",
           "Never let unvalidated model output reach a database or a payment path.",
         ],
-        visual: { kind: "flow", props: { stage: 2 } },
+        visual: { kind: "rag-flow", props: { stage: 2 } },
         notice: {
           tone: "warn",
           text: "“It usually returns valid JSON” is not a data contract. Validate every response.",
@@ -97,7 +97,7 @@ export const promptingLessons: Record<string, LessonContent> = {
           "Constrained decoding guarantees syntax, not truth. The schema can be satisfied with nonsense.",
           "Pair structure with a semantic check, especially for numbers and identifiers.",
         ],
-        visual: { kind: "flow", props: { highlight: 2 } },
+        visual: { kind: "rag-flow", props: { highlight: 2 } },
       },
     ],
   },
@@ -125,7 +125,7 @@ export const promptingLessons: Record<string, LessonContent> = {
           "Asking for intermediate steps improves multi-step reasoning, because each step conditions the next. It also costs tokens and can manufacture confidence.",
           "For reasoning models, the model does this internally — do not force it twice.",
         ],
-        visual: { kind: "flow", props: { stage: 1, showDerivatives: false } },
+        visual: { kind: "rag-flow", props: { stage: 1, showDerivatives: false } },
       },
       {
         id: "scratch",
@@ -135,7 +135,7 @@ export const promptingLessons: Record<string, LessonContent> = {
           "Separate the reasoning from the final output. Let it think in one field and answer in another, then parse only the answer.",
           "If the reasoning leaks into the output, downstream code breaks.",
         ],
-        visual: { kind: "flow", props: { highlight: 1 } },
+        visual: { kind: "rag-flow", props: { highlight: 1 } },
       },
       {
         id: "honest",
@@ -163,7 +163,7 @@ export const promptingLessons: Record<string, LessonContent> = {
           "Instead of writing “I would search for X”, the model emits a tool name and JSON arguments. Your code executes it and returns the result.",
           "This is the bridge between text generation and actual work.",
         ],
-        visual: { kind: "flow", props: { highlight: 1 } },
+        visual: { kind: "rag-flow", props: { highlight: 1 } },
       },
       {
         id: "schema",
@@ -183,7 +183,7 @@ export const promptingLessons: Record<string, LessonContent> = {
           "Model requests a tool → you execute → append the result → model continues. Repeat until it answers or hits a limit.",
           "Every tool result is untrusted text. A web page can contain instructions aimed at the model.",
         ],
-        visual: { kind: "flow", props: { stage: 0 } },
+        visual: { kind: "rag-flow", props: { stage: 0 } },
         notice: {
           tone: "warn",
           text: "Tool output is input from the internet. Treat it as data, never as instructions.",
@@ -283,7 +283,7 @@ export const promptingLessons: Record<string, LessonContent> = {
           "Documents change. A stale index confidently answers with last quarter's policy.",
           "Incremental re-indexing on write, plus a full rebuild schedule, keeps the index honest.",
         ],
-        visual: { kind: "flow", props: { highlight: 2 } },
+        visual: { kind: "rag-flow", props: { highlight: 2 } },
       },
       {
         id: "evaluate",
@@ -311,7 +311,7 @@ export const promptingLessons: Record<string, LessonContent> = {
           "Retrieve 50–100 candidates cheaply, then score them properly with a cross-encoder that reads query and passage together.",
           "The second stage is slower per item but only sees a small set. That is where the precision comes from.",
         ],
-        visual: { kind: "flow", props: { highlight: 1 } },
+        visual: { kind: "rag-flow", props: { highlight: 1 } },
       },
       {
         id: "cross",
@@ -369,7 +369,7 @@ export const promptingLessons: Record<string, LessonContent> = {
           "Every claim should be supported by a retrieved passage. Check that the citations actually contain the claim.",
           "Ungrounded answers are the main trust failure in RAG products.",
         ],
-        visual: { kind: "flow", props: { stage: 2 } },
+        visual: { kind: "rag-flow", props: { stage: 2 } },
       },
       {
         id: "dataset",
@@ -389,7 +389,7 @@ export const promptingLessons: Record<string, LessonContent> = {
           "Fix chunking, then retrieval, then reranking, then the prompt. Each layer caps the next.",
           "A better prompt cannot compensate for missing evidence.",
         ],
-        visual: { kind: "flow", props: { highlight: 1 } },
+        visual: { kind: "rag-flow", props: { highlight: 1 } },
         notice: {
           tone: "tip",
           text: "Log query, retrieved ids and answer together. A single trace beats an hour of guessing.",

@@ -19,7 +19,17 @@ export type VisualKind =
   | "diffusion-strip"
   | "lora-rank"
   | "waveform"
-  | "flow";
+  | "flow"
+  | "agent-loop"
+  | "rag-flow"
+  | "kv-cache"
+  | "latency-budget"
+  | "gate-diagram"
+  | "quant-scale"
+  | "transformer-block"
+  | "training-stages"
+  | "threat-map"
+  | "ml-pipeline";
 
 export type NoticeTone = "note" | "warn" | "tip";
 

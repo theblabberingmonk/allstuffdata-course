@@ -12,8 +12,10 @@ Scope expanded from one track to the full curriculum.
   `src/content/curriculum.ts`, and **all 144 are written** (576 steps), covering text,
   image, video and audio, plus inference, agents, safety, MLOps, open models, hardware and
   capstone projects.
-- Twenty-one visual primitives; six are interactive (loss, gradient descent, tokenizer,
-  attention, diffusion, LoRA rank).
+- Thirty-one visual primitives; six are interactive (loss, gradient descent, tokenizer,
+  attention, diffusion, LoRA rank). Ten are full infographics: agent loop, RAG flow,
+  KV cache, latency budget, eval gate, quantisation scale, transformer block, training
+  stages, threat map, ML pipeline.
 - Routes are `/[track]/[lesson]`; `/` is a landing page and `/curriculum` is the syllabus.
 - Progress keys are namespaced `track/lesson` (storage key `asd.progress.v2`).
 

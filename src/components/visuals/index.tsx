@@ -22,6 +22,16 @@ import { DiffusionStrip } from "./diffusion-strip";
 import { LoraRank } from "./lora-rank";
 import { Waveform } from "./waveform";
 import { Flow } from "./flow";
+import { AgentLoop } from "./agent-loop";
+import { RagFlow } from "./rag-flow";
+import { KvCache } from "./kv-cache";
+import { LatencyBudget } from "./latency-budget";
+import { GateDiagram } from "./gate-diagram";
+import { QuantScale } from "./quant-scale";
+import { TransformerBlock } from "./transformer-block";
+import { TrainingStages } from "./training-stages";
+import { ThreatMap } from "./threat-map";
+import { MlPipeline } from "./ml-pipeline";
 
 type Props = { kind: VisualKind; props?: Record<string, unknown> };
 
@@ -69,6 +79,26 @@ export function Visual({ kind, props = {} }: Props) {
       return <Waveform p={props} />;
     case "flow":
       return <Flow p={props} />;
+    case "agent-loop":
+      return <AgentLoop p={props} />;
+    case "rag-flow":
+      return <RagFlow p={props} />;
+    case "kv-cache":
+      return <KvCache p={props} />;
+    case "latency-budget":
+      return <LatencyBudget p={props} />;
+    case "gate-diagram":
+      return <GateDiagram p={props} />;
+    case "quant-scale":
+      return <QuantScale p={props} />;
+    case "transformer-block":
+      return <TransformerBlock p={props} />;
+    case "training-stages":
+      return <TrainingStages p={props} />;
+    case "threat-map":
+      return <ThreatMap p={props} />;
+    case "ml-pipeline":
+      return <MlPipeline p={props} />;
     default:
       return null;
   }
