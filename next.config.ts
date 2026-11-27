@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
  * under the repository subpath (`/allstuffdata`), which Pages serves directly.
  */
 const isPages = process.env.GITHUB_PAGES === "true";
-const repo = "allstuffdata";
+const repo = "allstuffdata-course";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
