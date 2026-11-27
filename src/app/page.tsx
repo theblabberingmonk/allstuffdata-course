@@ -65,6 +65,22 @@ export default function Home() {
             </div>
           </section>
 
+          <Link
+            href="/labs"
+            className="group mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-paper px-5 py-4 transition hover:border-accent/40"
+          >
+            <span className="rounded-full border border-accent/30 bg-accent-soft px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-accent">
+              New · 3D lab
+            </span>
+            <span className="min-w-0 flex-1 text-[13px] text-muted">
+              <span className="font-semibold text-ink">A GPU is a pipeline, not a brain</span> — scrub the
+              clock and watch four warps overlap across fetch, decode, execute and write back.
+            </span>
+            <span className="font-mono text-[11px] text-accent transition group-hover:translate-x-0.5">
+              open lab →
+            </span>
+          </Link>
+
           <section className="mt-12">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>

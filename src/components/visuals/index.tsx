@@ -32,6 +32,7 @@ import { TransformerBlock } from "./transformer-block";
 import { TrainingStages } from "./training-stages";
 import { ThreatMap } from "./threat-map";
 import { MlPipeline } from "./ml-pipeline";
+import { GpuPipeline } from "./gpu-pipeline";
 
 type Props = { kind: VisualKind; props?: Record<string, unknown> };
 
@@ -99,6 +100,8 @@ export function Visual({ kind, props = {} }: Props) {
       return <ThreatMap p={props} />;
     case "ml-pipeline":
       return <MlPipeline p={props} />;
+    case "gpu-pipeline":
+      return <GpuPipeline p={props} />;
     default:
       return null;
   }

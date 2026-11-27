@@ -14,8 +14,9 @@ export const hardwareLessons: Record<string, LessonContent> = {
         body: [
           "A CPU has a dozen complex cores optimised for branches and latency. A GPU has thousands of simple cores optimised for throughput.",
           "Matrix multiplication is the perfect GPU workload: enormous, regular, and embarrassingly parallel.",
+          "At the hardware level it is a pipeline. Fetch, decode, execute, write back — with many warps in flight so no stage waits.",
         ],
-        visual: { kind: "flow", props: { layers: [6, 12, 6], highlightLayer: 1 } },
+        visual: { kind: "gpu-pipeline", props: { compact: true } },
       },
       {
         id: "tensor",

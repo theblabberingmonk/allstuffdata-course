@@ -29,7 +29,8 @@ export type VisualKind =
   | "transformer-block"
   | "training-stages"
   | "threat-map"
-  | "ml-pipeline";
+  | "ml-pipeline"
+  | "gpu-pipeline";
 
 export type NoticeTone = "note" | "warn" | "tip";
 

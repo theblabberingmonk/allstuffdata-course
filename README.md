@@ -45,9 +45,23 @@ npm start
 
 - `/` — landing page
 - `/curriculum` — every track, module and lesson
+- `/labs` — interactive 3D drafting sheets (Inkworks)
 - `/{track}/{lesson}` — e.g. `/transformers/3`, `/audio/2`
 - `?step=3` — deep link to a step (1-based)
 - `←` / `→` — move between steps
+
+## 3D Lab
+
+`/labs` is a native interactive lab of a GPU instruction pipeline: scrub the clock,
+step a phase, and watch four warps overlap across fetch, decode, execute and write back.
+
+- Built entirely from this site's SVG primitives, colour tokens and controls. No iframe,
+  no vendored 3D kit, no second design language.
+- The interaction model (one driver angle, phase stepping, a scrubbable cycle chart,
+  labelled parts) is inspired by the MIT Inkworks skill; the scene, component and copy
+  here are original.
+- It is also a regular visual: hardware lesson 1 embeds the same `<GpuPipeline />`
+  component, so the lab and the course cannot drift apart.
 
 ## Structure
 
@@ -60,7 +74,9 @@ src/
   components/
     AppShell, TopBar, Sidebar       # chrome
     LessonView                      # step state, keyboard nav, deep links
-    visuals/                        # 20 SVG primitives + switch
+    visuals/                        # 31 SVG primitives + switch
+  app/labs/page.tsx                 # native GPU pipeline lab
+  components/visuals/gpu-pipeline.tsx  # shared by /labs and hardware lesson 1
   content/
     curriculum.ts                   # the syllabus
     lessons/                        # authored steps per track

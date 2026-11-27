@@ -46,6 +46,7 @@ export function TopBar() {
         <nav className="ml-2 hidden items-center gap-1 md:flex">
           <NavLink href="/foundations/1" label="Learn" active={onLesson} />
           <NavLink href="/curriculum" label="Curriculum" active={pathname === "/curriculum"} />
+          <NavLink href="/labs" label="Labs" active={pathname.startsWith("/labs")} />
           <span className="cursor-default rounded-lg px-3 py-1.5 text-[13px] font-medium text-muted/60">
             Practice
             <span className="ml-1.5 rounded bg-line/60 px-1 py-px font-mono text-[9px] uppercase tracking-wide text-muted">

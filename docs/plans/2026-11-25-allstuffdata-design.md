@@ -16,6 +16,9 @@ Scope expanded from one track to the full curriculum.
   attention, diffusion, LoRA rank). Ten are full infographics: agent loop, RAG flow,
   KV cache, latency budget, eval gate, quantisation scale, transformer block, training
   stages, threat map, ML pipeline.
+- `/labs` is a native interactive lab, not an embed: a GPU pipeline built from the same
+  SVG primitives and tokens as the lessons, shared with hardware lesson 1. The stepped
+  interaction is inspired by the MIT Inkworks skill; no kit or iframe is vendored.
 - Routes are `/[track]/[lesson]`; `/` is a landing page and `/curriculum` is the syllabus.
 - Progress keys are namespaced `track/lesson` (storage key `asd.progress.v2`).
 

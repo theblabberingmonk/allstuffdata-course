@@ -9,14 +9,16 @@ import type { ReactNode } from "react";
 export function Canvas({
   children,
   caption,
+  viewBox = "0 0 900 560",
 }: {
   children: ReactNode;
   caption?: string;
+  viewBox?: string;
 }) {
   return (
     <div className="canvas-grid relative h-full w-full overflow-hidden rounded-xl bg-paper">
       <svg
-        viewBox="0 0 900 560"
+        viewBox={viewBox}
         preserveAspectRatio="xMidYMid meet"
         className="relative z-10 h-full w-full"
         role="img"
