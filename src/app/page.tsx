@@ -70,7 +70,7 @@ export default function Home() {
             className="group mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-paper px-5 py-4 transition hover:border-accent/40"
           >
             <span className="rounded-full border border-accent/30 bg-accent-soft px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-accent">
-              New · 3D lab
+              New · Interactive lab
             </span>
             <span className="min-w-0 flex-1 text-[13px] text-muted">
               <span className="font-semibold text-ink">A GPU is a pipeline, not a brain</span> — scrub the

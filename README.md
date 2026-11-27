@@ -138,8 +138,12 @@ which keeps the free tier free.
 
 ## Deploy
 
-1. Push to GitHub.
-2. Import in Vercel — framework auto-detected, no env vars.
-3. All 144 lessons are statically generated; no server or database on the free tier.
+**Live:** https://theblabberingmonk.github.io/allstuffdata-course/
+
+- **GitHub Pages** — `.github/workflows/pages.yml` builds a static export under the
+  repo subpath (`GITHUB_PAGES=true`) and deploys on every push to `main`.
+- **Vercel** — import the repo; framework auto-detected, no env vars. The Pages
+  basePath/export only activates when `GITHUB_PAGES=true`.
+- All 144 lessons are statically generated; no server or database on the free tier.
 
 Rationale and roadmap: `docs/plans/2026-11-25-allstuffdata-design.md`.
